@@ -1,0 +1,3187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lian — Digital Marketing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* paper-on-a-desk palette: navy ink, brown pencil, manila, blue tape */
+  --ink:#14263A;
+  --denim:#6B4A35;          /* brown pencil: labels + accents */
+  --denim-2:#3E6488;        /* blue ink: links, focus */
+  --powder:#9DBBD3;         /* tape */
+  --powder-2:#CFDDE8;       /* tape, lighter */
+  --paper:#F5F0E7;          /* desk paper */
+  --paper-2:#EDE5D6;
+  --cream:#FBF8F2;          /* card stock */
+  --cream-2:#E9DCC0;        /* manila */
+  --white:#FDFBF7;
+  --line: rgba(20,38,58,0.16);
+  --shadow: 0 1px 2px rgba(60,42,25,.10), 0 10px 24px rgba(60,42,25,.12);
+  --lift: 0 1px 2px rgba(60,42,25,.10), 0 3px 8px rgba(60,42,25,.08);
+  --lift-hover: 0 2px 4px rgba(60,42,25,.12), 0 10px 22px rgba(60,42,25,.14);
+  --font-script: 'Nanum Pen Script', cursive;   /* handwritten notes only */
+  --font-display: 'Young Serif', Georgia, serif; /* headings */
+  --font-body: 'Work Sans', system-ui, sans-serif;
+  --font-mono: 'Courier Prime', 'Courier New', monospace; /* typed labels */
+  --font-pixel: var(--font-mono);
+  --cursor-star: pointer;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color:var(--ink);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  line-height:1.5;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+a{color:inherit;}
+img,svg{display:block;max-width:100%;}
+button{font-family:inherit;}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 22px;
+  background:rgba(245,240,231,0.92);
+  border-bottom:1px solid var(--line);
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--font-mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);
+}
+.brand .dot{display:none;}
+.topbar-right{display:flex;align-items:center;gap:10px;}
+.home-btn{
+  height:38px;padding:0 10px;border:none;background:none;color:var(--ink);
+  cursor:pointer;font-family:var(--font-mono);font-size:13px;text-transform:uppercase;letter-spacing:.1em;
+  text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;
+  transition:text-decoration-color .15s ease;
+}
+.home-btn:hover{text-decoration-color:var(--denim);}
+.burger{
+  width:46px;height:38px;border:1px solid var(--line);background:var(--cream);
+  cursor:var(--cursor-star);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;
+  box-shadow:var(--lift);
+  transition:transform .15s ease;
+}
+.burger:hover{box-shadow:var(--lift-hover);}
+.burger span{width:20px;height:2px;background:var(--ink);display:block;}
+.pagepixel{
+  font-family:var(--font-pixel);font-size:11px;color:var(--denim);letter-spacing:.08em;
+}
+
+/* ---------- folder flyout nav ---------- */
+.nav-overlay{
+  position:fixed;inset:0;z-index:70;
+  background:rgba(15,42,67,0.45);
+  opacity:0;pointer-events:none;transition:opacity .25s ease;
+  display:flex;align-items:center;justify-content:center;
+}
+.nav-overlay.open{opacity:1;pointer-events:auto;}
+.close-x{
+  position:absolute;top:24px;right:24px;z-index:2;
+  width:38px;height:38px;border:2px solid var(--cream);color:var(--cream);
+  background:var(--ink);cursor:var(--cursor-star);font-family:var(--font-body);font-size:20px;line-height:1;
+}
+.folder-fan{
+  position:relative;
+  width:min(420px,86vw);
+}
+.folder-stack{position:relative;height:490px;}
+.folder-tab{
+  position:absolute;left:0;right:0;
+  top:calc(var(--i) * 58px);
+  height:230px;
+  border-radius:2px 3px 5px 5px;
+  box-shadow:0 5px 16px rgba(70,50,20,0.28), 0 1px 0 rgba(255,255,255,0.4) inset;
+  text-decoration:none;
+  cursor:var(--cursor-star);
+  z-index:calc(var(--i) + 1);
+  transform:translateY(-22px);
+  opacity:0;
+  color:#4A3D22;
+  transition:box-shadow .2s ease;
+  overflow:hidden;
+}
+.folder-tab::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.5) 0.6px, transparent 0.7px),
+    radial-gradient(rgba(90,65,25,0.12) 0.6px, transparent 0.7px);
+  background-size:3px 3px, 5px 5px;
+  background-position:0 0, 1.5px 2px;
+  mix-blend-mode:multiply;
+  opacity:.55;
+}
+.folder-tab::before{
+  content:"";position:absolute;left:0;right:0;top:50px;height:2px;
+  background:rgba(90,65,25,0.14);pointer-events:none;
+}
+.nav-overlay.open .folder-tab{
+  animation:dropIn .45s cubic-bezier(.2,.8,.2,1) forwards;
+  animation-delay:calc(.06s + var(--i) * .08s);
+}
+@keyframes dropIn{
+  to{ transform:translateY(0); opacity:1; }
+}
+.folder-tab:hover{box-shadow:0 12px 26px rgba(70,50,20,0.34), 0 1px 0 rgba(255,255,255,0.4) inset;}
+.folder-tab:nth-child(1){background:#C9AD73;}
+.folder-tab:nth-child(2){background:#D3B983;}
+.folder-tab:nth-child(3){background:#DCC593;}
+.folder-tab:nth-child(4){background:#E5D3A6;}
+.folder-tab:nth-child(5){background:#EEDFB8;}
+.folder-tab .tab-chip{
+  position:absolute;top:0;
+  left:calc(4% + var(--i) * 8%);
+  width:60%;min-width:195px;
+  background:inherit;
+  border-radius:13px 13px 0 0;
+  clip-path:polygon(4% 0, 96% 0, 100% 100%, 0% 100%);
+  padding:11px 18px 12px;
+  box-shadow:0 -1px 0 rgba(255,255,255,0.3) inset;
+}
+.folder-tab .tab-title{font-family:var(--font-display);font-weight:400;font-size:16px;line-height:1.15;display:block;white-space:nowrap;color:#4A3D22;}
+.folder-tab .tab-sub{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#7A6636;display:block;margin-top:3px;}
+@media (max-width:480px){
+  .folder-fan{width:88vw;}
+  .folder-stack{height:430px;}
+  .folder-tab{height:210px;top:calc(var(--i) * 50px);}
+  .folder-tab .tab-chip{min-width:0;width:66%;left:calc(4% + var(--i) * 6%);}
+  .folder-tab .tab-title{font-size:14px;white-space:normal;}
+}
+
+/* ---------- page sections ---------- */
+.page{display:none;position:relative;z-index:1;}
+.page.active{display:block;}
+
+section{padding:120px 8vw 60px;position:relative;}
+.section-inner{max-width:1180px;margin:0 auto;position:relative;}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding-top:140px;
+  position:relative;
+}
+.hero .eyebrow{
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--denim);
+  margin-bottom:18px;
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(52px,9vw,112px);
+  font-weight:400;letter-spacing:-0.015em;
+  margin:0;
+  color:var(--ink);
+  line-height:0.9;
+}
+.hero .sub{
+  font-family:var(--font-mono);
+  font-size:13px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--denim);
+  margin-top:14px;
+}
+.hero .sub b{color:var(--ink);}
+
+.resume-btn{
+  display:inline-flex;align-items:center;gap:8px;margin-top:22px;
+  font-family:var(--font-mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--cream);background:var(--ink);text-decoration:none;
+  padding:11px 18px;box-shadow:var(--lift);transition:box-shadow .15s ease, transform .15s ease;
+}
+.resume-btn:hover{transform:translateY(-1px);box-shadow:var(--lift-hover);}
+.home-btn.resume-link{display:inline-flex;align-items:center;text-decoration-color:var(--line);}
+@media (max-width:480px){ .home-btn.resume-link{display:none;} }
+
+/* lanyard badge */
+.lanyard-wrap{margin-top:56px;perspective:800px;}
+.lanyard-string{
+  width:3px;height:64px;margin:0 auto;
+  background:repeating-linear-gradient(180deg,var(--denim) 0 6px, var(--ink) 6px 12px);
+}
+.badge-swing{
+  transform-origin:top center;
+  animation:swing 5.5s ease-in-out infinite;
+  display:inline-block;
+}
+@keyframes swing{
+  0%{transform:rotate(-6deg);}
+  50%{transform:rotate(6deg);}
+  100%{transform:rotate(-6deg);}
+}
+.badge-clip{
+  width:26px;height:16px;margin:0 auto -4px;
+  background:linear-gradient(180deg,#dfe6f5,#9aabd6);
+  border:1px solid var(--line);
+  border-radius:2px 2px 0 0;
+}
+.badge{
+  width:250px;
+  background:var(--white);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  padding:16px 18px 18px;
+  text-align:left;
+  position:relative;
+}
+.badge::before{
+  content:"";
+  position:absolute;top:-10px;left:calc(50% - 5px);
+  width:10px;height:10px;border-radius:50%;
+  background:var(--paper);border:1px solid var(--line);
+}
+.badge .badge-top{
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--font-pixel);font-size:12px;letter-spacing:.12em;color:var(--denim);
+  margin-bottom:10px;
+}
+.badge .badge-photo{
+  width:100%;aspect-ratio:1/1;
+  background:linear-gradient(160deg,var(--powder) 0%,var(--denim-2) 60%,var(--ink) 100%);
+  border:1px solid var(--line);
+  margin-bottom:10px;
+  position:relative;overflow:hidden;
+}
+.badge .badge-photo img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.badge .badge-photo .px{position:absolute;inset:0;background-image:
+    linear-gradient(rgba(253,253,251,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(253,253,251,.12) 1px, transparent 1px);
+  background-size:14px 14px;}
+.badge .badge-photo .mono{
+  position:absolute;bottom:8px;left:8px;right:8px;
+  font-family:var(--font-mono);font-size:11px;color:var(--cream);letter-spacing:.06em;opacity:.85;
+}
+.badge .badge-name{font-family:var(--font-display);font-weight:400;font-size:20px;color:var(--ink);}
+.badge .badge-role{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--denim);margin-top:2px;}
+.badge .badge-stars{margin-top:8px;font-size:11px;color:var(--denim);letter-spacing:2px;}
+.badge .badge-barcode{
+  margin-top:12px;height:26px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 9px);
+  opacity:.85;
+}
+.badge .badge-id{font-family:var(--font-mono);font-size:11px;color:var(--denim);margin-top:4px;letter-spacing:.08em;}
+
+.scroll-cue{
+  margin-top:70px;font-family:var(--font-pixel);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--denim);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.scroll-cue .arrow{width:10px;height:10px;border-right:2px solid var(--denim);border-bottom:2px solid var(--denim);transform:rotate(45deg);animation:bob 1.6s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:rotate(45deg) translateY(0);}50%{transform:rotate(45deg) translateY(6px);}}
+
+/* washi tape / corner deco */
+.washi{position:absolute;width:90px;height:26px;background:var(--powder-2);opacity:.75;box-shadow:0 2px 5px rgba(15,42,67,.15);}
+.corner-star{position:absolute;font-family:var(--font-pixel);font-size:14px;color:var(--denim);opacity:.5;}
+
+/* ---------- section header (scrapbook label) ---------- */
+.sec-eyebrow{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--denim);
+  display:flex;align-items:center;gap:10px;margin-bottom:8px;
+}
+.sec-eyebrow::before{content:"";width:22px;height:2px;background:var(--denim);}
+.sec-title{
+  font-family:var(--font-display);font-size:clamp(34px,4.6vw,52px);font-weight:400;letter-spacing:-0.01em;line-height:1.1;color:var(--ink);margin:0 0 34px;
+}
+
+/* ---------- ABOUT ---------- */
+.about-grid{
+  display:grid;grid-template-columns:320px 1fr;gap:60px;align-items:start;
+}
+.polaroid{
+  background:var(--white);padding:14px 14px 34px;box-shadow:var(--shadow);
+  transform:rotate(-3deg);position:relative;
+}
+.polaroid .photo{
+  aspect-ratio:4/5;
+  background:linear-gradient(160deg,var(--powder) 0%, var(--denim-2) 55%, var(--ink) 100%);
+  position:relative;overflow:hidden;cursor:var(--cursor-star);
+}
+.polaroid .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.polaroid .photo .px{position:absolute;inset:0;background-image:
+    linear-gradient(rgba(253,253,251,.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(253,253,251,.14) 1px, transparent 1px);
+  background-size:16px 16px;}
+.polaroid .photo .initial{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-script);font-size:120px;color:rgba(253,253,251,.55);
+}
+.polaroid .cap{
+  position:absolute;bottom:12px;left:0;right:0;text-align:center;
+  font-family:var(--font-script);font-size:28px;color:var(--ink);
+}
+.paperclip{
+  position:absolute;top:-18px;left:50%;transform:translateX(-50%) rotate(-8deg);
+  width:34px;height:56px;
+}
+.paperclip svg{width:100%;height:100%;}
+
+.smiski-hang{
+  position:absolute;bottom:-6px;right:14px;
+  transform-origin:top center;
+  animation:smiskiSway 4.2s ease-in-out infinite;
+  z-index:3;
+}
+.smiski-string{
+  width:2px;height:30px;margin:0 auto;
+  background:repeating-linear-gradient(180deg,var(--denim) 0 4px, transparent 4px 8px);
+}
+.smiski-figure-wrap{
+  position:relative;width:60px;height:66px;margin-top:-2px;
+}
+.smiski-figure-wrap::before{
+  content:"";position:absolute;left:50%;top:46%;
+  width:64px;height:64px;
+  background:radial-gradient(circle, var(--powder) 0%, rgba(143,183,214,0.35) 55%, transparent 75%);
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  z-index:-1;
+}
+.smiski-figure{
+  display:block;width:52px;height:auto;position:relative;
+  filter:drop-shadow(2px 4px 6px rgba(15,42,67,0.3));
+}
+@keyframes smiskiSway{
+  0%{transform:rotate(-8deg);}
+  50%{transform:rotate(8deg);}
+  100%{transform:rotate(-8deg);}
+}
+
+/* scattered polaroid photo strip */
+.polaroid-scatter{
+  display:flex;flex-wrap:wrap;gap:22px 18px;
+  margin-top:44px;padding-top:34px;border-top:1px dashed var(--line);
+}
+.polaroid-mini{
+  width:132px;background:var(--white);padding:8px 8px 20px;box-shadow:var(--shadow);
+  cursor:var(--cursor-star);transition:box-shadow .15s ease;
+}
+.polaroid-mini:hover{box-shadow:var(--lift-hover);}
+.polaroid-mini:nth-child(1){transform:rotate(-7deg);}
+.polaroid-mini:nth-child(2){transform:rotate(5deg);}
+.polaroid-mini:nth-child(3){transform:rotate(-3deg);}
+.polaroid-mini:nth-child(4){transform:rotate(6deg);}
+.polaroid-mini:nth-child(5){transform:rotate(-8deg);}
+.polaroid-mini:nth-child(6){transform:rotate(3deg);}
+.polaroid-mini .pm-photo{
+  aspect-ratio:1/1;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,var(--powder) 0%, var(--denim-2) 60%, var(--ink) 100%);
+}
+.polaroid-mini .pm-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.polaroid-mini .pm-photo .pm-placeholder{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:11px;color:var(--cream);text-transform:uppercase;letter-spacing:.05em;
+  text-align:center;padding:8px;opacity:.85;
+}
+.polaroid-mini .pm-cap{
+  font-family:var(--font-script);font-size:19px;color:var(--ink);text-align:center;padding-top:6px;
+}
+
+.about-copy p{
+  font-family:var(--font-body);font-size:16.5px;line-height:1.75;color:var(--ink);margin:0 0 18px;
+  max-width:56ch;
+}
+.about-stats{
+  margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 30px;
+  border-top:1px dashed var(--line);padding-top:22px;
+}
+@media (max-width:600px){.about-stats{grid-template-columns:1fr;}}
+@media (max-width:480px){
+  .brand-sub{display:none;}
+  .brand{font-size:12px;}
+  .skills-book{padding:32px 20px;}
+  .work-card{padding:24px;}
+  .badge{width:220px;}
+  .topbar{padding:14px 14px;}
+  .topbar-right{gap:6px;}
+  .home-btn{padding:0 6px;font-size:11.5px;height:34px;}
+  .burger{width:38px;height:34px;}
+}
+@media (max-width:360px){
+  .home-btn{padding:0 4px;font-size:11px;}
+}
+.about-stats div{font-family:var(--font-mono);font-size:12.5px;font-weight:700;color:var(--denim);text-transform:uppercase;letter-spacing:.08em;}
+.about-stats div b{display:block;font-family:var(--font-body);font-weight:500;font-size:16px;line-height:1.45;color:var(--ink);text-transform:none;letter-spacing:0;margin-top:6px;}
+
+/* ---------- SKILLS ---------- */
+.skills-book{
+  background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow);
+  padding:50px 44px;position:relative;
+}
+.skills-book::before{
+  content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line);
+  display:none;
+}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:36px 44px;}
+.skill-cat h3{
+  font-family:var(--font-display);font-size:19px;margin:0 0 12px;color:var(--ink);
+  display:flex;align-items:center;gap:8px;
+}
+.skill-cat h3::before{content:"";width:7px;height:7px;background:var(--denim);}
+.skill-cat ul{list-style:none;margin:0;padding:0;}
+.skill-cat li{
+  font-family:var(--font-body);font-size:14px;color:var(--ink);
+  padding:8px 0;border-bottom:1px dashed var(--line);
+  display:flex;align-items:center;gap:10px;
+}
+.skill-icon{
+  width:20px;height:20px;flex:none;position:relative;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.skill-icon img{width:100%;height:100%;object-fit:contain;display:block;}
+.skill-icon-fallback{
+  width:100%;height:100%;border-radius:4px;background:var(--denim);color:var(--cream);
+  font-family:var(--font-mono);font-weight:700;font-size:11px;letter-spacing:.02em;
+  align-items:center;justify-content:center;display:none;text-align:center;line-height:1;
+}
+.skill-icon.skill-flag{font-size:16px;line-height:1;}
+
+.cert-row{
+  margin-top:40px;padding-top:32px;border-top:1px dashed var(--line);
+  display:flex;flex-wrap:wrap;gap:16px;
+}
+.cert-stub{
+  background:var(--cream);border:1px solid var(--line);
+  padding:20px 26px;min-width:260px;position:relative;
+  box-shadow:var(--lift);
+}
+.cert-stub::after{
+  content:"";position:absolute;right:-1px;top:12px;bottom:12px;width:1px;
+  background-image:radial-gradient(circle,var(--paper) 2.5px,transparent 2.7px);
+  background-size:1px 10px;
+}
+.cert-stub .cname{font-family:var(--font-display);font-weight:400;font-size:20px;color:var(--ink);}
+.cert-stub .cmeta{font-family:var(--font-mono);font-size:11px;color:var(--denim);text-transform:uppercase;letter-spacing:.06em;margin-top:6px;}
+.cert-stub.has-proof{cursor:var(--cursor-star);transition:.15s;}
+.cert-stub.has-proof:hover{transform:translate(-2px,-2px);box-shadow:var(--lift-hover);}
+.cert-stub.has-proof .cmeta::after{content:" · view ↗";color:var(--ink);text-decoration:underline;}
+
+/* certificate preview modal */
+.cert-modal{
+  position:fixed;inset:0;z-index:90;
+  background:rgba(15,42,67,0.55);
+  display:flex;align-items:center;justify-content:center;
+  padding:5vh 5vw;
+  opacity:0;pointer-events:none;
+  transition:opacity .25s ease;
+}
+.cert-modal.open{opacity:1;pointer-events:auto;}
+.cert-modal-inner{
+  position:relative;max-width:min(560px,90vw);max-height:90vh;
+  background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow);
+  padding:14px;
+  transform:translateY(14px) rotate(-1deg);
+  transition:transform .3s cubic-bezier(.16,.9,.3,1);
+}
+.cert-modal.open .cert-modal-inner{transform:translateY(0) rotate(0deg);}
+.cert-modal-inner img{width:100%;max-height:78vh;object-fit:contain;display:block;}
+.cert-modal-cap{
+  font-family:var(--font-mono);font-size:12px;color:var(--denim);text-transform:uppercase;
+  letter-spacing:.06em;text-align:center;padding-top:10px;
+}
+.cert-modal-close{
+  position:absolute;top:-16px;right:-16px;width:34px;height:34px;
+  border:1px solid var(--line);background:var(--cream);color:var(--ink);
+  font-family:var(--font-body);font-size:18px;line-height:1;cursor:var(--cursor-star);
+  box-shadow:var(--lift);
+}
+
+/* ---------- MY WORK ---------- */
+.work-intro{max-width:640px;margin-bottom:50px;}
+.work-intro p{font-family:var(--font-body);font-size:16px;line-height:1.7;color:var(--ink);}
+.work-rack{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:46px;}
+.work-rack-group{margin-bottom:28px;}
+.work-rack-group-label{
+  font-family:var(--font-mono);font-size:12px;color:var(--denim);text-transform:uppercase;
+  letter-spacing:.1em;margin-bottom:12px;display:flex;align-items:center;gap:10px;
+}
+.work-rack-group-label::after{content:"";flex:1;height:1px;background:var(--line);}
+.work-tab{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  padding:12px 18px;background:var(--cream);border:1px solid var(--line);color:var(--ink);
+  cursor:var(--cursor-star);box-shadow:var(--lift);transition:.15s;
+}
+.work-tab:hover{transform:translate(-1px,-1px);box-shadow:var(--lift-hover);}
+.work-tab.active{background:var(--ink);color:var(--cream);box-shadow:var(--lift);}
+
+.work-cards{display:grid;grid-template-columns:1fr;gap:0;scroll-margin-top:96px;}
+.work-card{
+  display:none;
+  grid-template-columns:280px 1fr;
+  gap:44px;
+  background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow);
+  padding:36px;
+}
+.work-card.active{display:grid;}
+.work-card{row-gap:14px;}
+.work-thumb{
+  aspect-ratio:4/3;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,var(--powder) 0%, var(--denim-2) 60%, var(--ink) 100%);
+  border:1px solid var(--line);
+}
+.work-thumb .px{position:absolute;inset:0;background-image:
+    linear-gradient(rgba(253,253,251,.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(253,253,251,.14) 1px, transparent 1px);
+  background-size:12px 12px;}
+.pixel-icon{position:absolute;inset:0;display:grid;place-items:center;}
+.pixel-icon .grid8{display:grid;grid-template-columns:repeat(8,6px);grid-template-rows:repeat(8,6px);gap:1px;}
+
+/* ---------- social post preview (Instagram-style card) ---------- */
+.work-thumb.social-mode{
+  aspect-ratio:auto;background:none;border:none;overflow:visible;
+}
+.social-post{
+  background:var(--white);border:1px solid #d8d8d8;
+  font-family:"Helvetica Neue",Arial,sans-serif;
+  max-width:340px;margin:0 auto;
+  box-shadow:var(--shadow);
+}
+.sp-head{
+  display:flex;align-items:center;gap:10px;padding:12px 14px;
+}
+.sp-avatar{
+  width:32px;height:32px;border-radius:50%;flex:none;
+  background:linear-gradient(160deg,var(--powder) 0%, var(--denim-2) 60%, var(--ink) 100%);
+}
+.sp-user{
+  font-size:13.5px;font-weight:600;color:#111;display:flex;align-items:center;gap:5px;flex:1;
+}
+.sp-user .badge-check{
+  width:13px;height:13px;border-radius:50%;background:#3897f0;
+  display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;line-height:1;
+}
+.sp-dots{color:#8e8e8e;font-size:16px;letter-spacing:1px;}
+.sp-image{
+  aspect-ratio:1/1;width:100%;background:#e3e3e3;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.sp-image img{width:100%;height:100%;object-fit:cover;}
+.sp-image .sp-placeholder-txt{
+  font-family:var(--font-mono);font-size:12px;color:#9a9a9a;text-transform:uppercase;letter-spacing:.06em;
+}
+.sp-actions{display:flex;align-items:center;gap:14px;padding:12px 14px 6px;}
+.sp-actions span{font-size:20px;line-height:1;color:#111;}
+.sp-actions .sp-heart{color:#ed4956;}
+.sp-actions .sp-save{margin-left:auto;}
+.sp-likes{padding:0 14px;font-size:13px;font-weight:600;color:#111;}
+.sp-caption{padding:4px 14px 0;font-size:13px;color:#111;line-height:1.4;}
+.sp-caption b{font-weight:600;margin-right:5px;}
+.sp-time{padding:6px 14px 14px;font-size:12px;color:#8e8e8e;text-transform:uppercase;letter-spacing:.04em;}
+.pixel-icon .grid8 i{background:transparent;display:block;}
+.pixel-icon .grid8 i.on{background:var(--cream);}
+
+/* live embed / image preview */
+.work-thumb.has-embed{background:var(--white);}
+.work-embed{
+  position:absolute;inset:0;width:100%;height:100%;border:none;
+  background:var(--white);
+}
+.work-thumb img.thumb-img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.embed-tag{
+  position:absolute;top:8px;left:8px;z-index:2;
+  font-family:var(--font-pixel);font-size:11px;color:var(--cream);
+  background:var(--ink);padding:5px 7px;letter-spacing:.05em;
+}
+
+.work-body .wnum{font-family:var(--font-mono);font-size:11px;color:var(--denim);letter-spacing:.1em;text-transform:uppercase;}
+.work-body h3{font-family:var(--font-display);font-size:30px;margin:6px 0 4px;color:var(--ink);}
+.work-body .wrole{font-family:var(--font-mono);font-size:11.5px;color:var(--denim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px;}
+.work-body p{font-family:var(--font-body);font-size:15px;line-height:1.7;color:var(--ink);max-width:60ch;}
+.wtags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.wtags span{
+  font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;
+  border:1px solid var(--denim);color:var(--denim);padding:5px 10px;
+}
+.wtags-label{
+  font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--ink);opacity:.6;margin-top:16px;margin-bottom:8px;
+}
+.wnote{margin-top:18px;font-family:var(--font-mono);font-size:12px;color:var(--denim);opacity:.8;border-top:1px dashed var(--line);padding-top:12px;}
+.wnote.filled{display:none;}
+
+/* multi-post content gallery (e.g. Thrift Den) */
+.work-gallery{
+  grid-column:1 / -1;
+  margin-top:8px;padding-top:28px;border-top:1px dashed var(--line);
+}
+.gallery-head{
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  margin-bottom:16px;
+}
+.gallery-head h4{
+  font-family:var(--font-display);font-size:17px;color:var(--ink);margin:0;font-weight:700;
+}
+.gallery-head span{
+  font-family:var(--font-mono);font-size:12px;color:var(--denim);text-transform:uppercase;letter-spacing:.06em;
+}
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;
+}
+.gallery-tile{
+  position:relative;aspect-ratio:1/1;overflow:hidden;
+  background:#e9e9e9;border:1px solid var(--line);
+  text-decoration:none;display:block;
+}
+.gallery-tile img{width:100%;height:100%;object-fit:cover;display:block;}
+.gallery-tile .gplaceholder{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  font-family:var(--font-mono);font-size:11px;color:#9a9a9a;text-transform:uppercase;letter-spacing:.05em;text-align:center;padding:8px;
+}
+.gallery-tile .gplaceholder .gnum{font-family:var(--font-pixel);font-size:11px;color:var(--denim);}
+.gallery-tile .goverlay{
+  position:absolute;inset:0;background:rgba(15,42,67,0.82);
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;
+  opacity:0;transition:opacity .18s ease;
+  font-family:var(--font-mono);font-size:12px;color:var(--cream);text-transform:uppercase;letter-spacing:.05em;
+}
+.gallery-tile:hover .goverlay{opacity:1;}
+.work-thumb .thumb-overlay{
+  position:absolute;inset:0;background:rgba(15,42,67,0.72);
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;
+  opacity:0;transition:opacity .18s ease;
+  font-family:var(--font-mono);font-size:12px;color:var(--cream);text-transform:uppercase;letter-spacing:.05em;
+}
+.work-thumb:hover .thumb-overlay{opacity:1;}
+#petalsHeaderThumb,#swapsHeaderThumb,#deijHeaderThumb,#gamingHeaderThumb,#hcHeaderThumb,#prreHeaderThumb,#uxuiHeaderThumb{cursor:var(--cursor-star);}
+.logo-thumb{background:var(--white) !important;cursor:var(--cursor-star);}
+.logo-thumb .logo-fit{object-fit:contain !important;padding:14%;box-sizing:border-box;background:var(--white);}
+.gallery-tile-btn{
+  border:1px solid var(--line);padding:0;font:inherit;cursor:var(--cursor-star);
+}
+
+/* Figma live prototype embeds */
+.figma-embed-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px;
+}
+.figma-embed-item{
+  background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.figma-embed-item iframe{
+  width:100%;aspect-ratio:16/10;border:none;display:block;background:var(--paper-2);
+}
+.figma-embed-item .fe-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;border-top:1px solid var(--line);
+}
+.figma-embed-item .fe-title{
+  font-family:var(--font-mono);font-size:11px;color:var(--ink);text-transform:uppercase;letter-spacing:.04em;
+}
+.figma-embed-item .fe-open{
+  font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--denim);text-decoration:none;white-space:nowrap;
+}
+.figma-embed-item .fe-open:hover{text-decoration:underline;}
+
+/* HerCampus article gallery */
+.article-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;
+}
+.article-card{
+  background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.article-card .ac-img{
+  aspect-ratio:4/3;width:100%;object-fit:cover;display:block;background:var(--paper-2);
+}
+.article-card .ac-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1;}
+.article-card .ac-eyebrow{font-family:var(--font-mono);font-size:11px;color:var(--denim);text-transform:uppercase;letter-spacing:.06em;}
+.article-card h5{font-family:var(--font-display);font-size:16.5px;line-height:1.25;margin:0;color:var(--ink);}
+.article-card p{font-family:var(--font-body);font-size:12.5px;line-height:1.5;color:var(--ink);margin:0;opacity:.85;flex:1;}
+.article-card .ac-link{
+  margin-top:4px;font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--denim);text-decoration:none;align-self:flex-start;
+}
+.article-card .ac-link:hover{text-decoration:underline;}
+#w3 .view-link-slot{display:none;}
+#w4 .view-link-slot{display:none;}
+#w5 .view-link-slot{display:none;}
+#w6 .view-link-slot{display:none;}
+#w7 .view-link-slot{display:none;}
+#w8 .view-link-slot{display:none;}
+#w9 .view-link-slot{display:none;}
+.campaign-block + .campaign-block{margin-top:32px;}
+.campaign-block .gallery-head span.confirm-note{color:#b5573d;}
+.gallery-empty{
+  font-family:var(--font-mono);font-size:11px;color:var(--denim);opacity:.75;
+  padding:20px;border:1px dashed var(--line);text-align:center;
+}
+.view-link{
+  display:inline-flex;align-items:center;gap:8px;margin-top:20px;
+  font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--cream);background:var(--ink);border:1px solid var(--line);
+  padding:11px 18px;text-decoration:none;box-shadow:var(--lift);
+  transition:.15s;
+}
+.view-link:hover{transform:translate(-1px,-1px);box-shadow:var(--lift-hover);}
+.view-link.disabled{
+  color:var(--denim);background:var(--paper);border:1px dashed var(--denim);
+  box-shadow:none;cursor:default;pointer-events:none;opacity:.75;
+}
+
+/* ---------- CONTACT ---------- */
+.contact-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start;}
+.stamp-card{
+  background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow);padding:34px;position:relative;
+}
+.stamp-card .stamp{
+  position:absolute;top:-16px;right:24px;width:70px;height:70px;
+  border:2px dashed var(--denim);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-pixel);font-size:11px;color:var(--denim);text-align:center;
+  background:var(--paper);transform:rotate(8deg);
+}
+.stamp-card h3{font-family:var(--font-display);font-weight:400;font-size:24px;margin:0 0 18px;color:var(--ink);}
+.contact-line{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-family:var(--font-mono);font-size:13px;}
+.contact-line span:first-child{color:var(--denim);text-transform:uppercase;letter-spacing:.06em;font-size:12px;}
+.contact-line a{text-decoration:none;color:var(--ink);}
+.contact-line a:hover{text-decoration:underline;}
+
+.contact-form{background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow);padding:36px;}
+.contact-form label{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--denim);display:block;margin-bottom:6px;}
+.contact-form .field{margin-bottom:20px;}
+.contact-form input,.contact-form textarea{
+  width:100%;border:none;border-bottom:1px solid var(--line);background:transparent;
+  font-family:var(--font-body);font-size:15px;color:var(--ink);padding:8px 2px;outline:none;
+}
+.contact-form input:focus,.contact-form textarea:focus{border-bottom:1px solid var(--denim);}
+.contact-form textarea{resize:vertical;min-height:100px;}
+.send-btn{
+  margin-top:6px;font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em;
+  background:var(--ink);color:var(--cream);border:none;padding:14px 28px;cursor:var(--cursor-star);
+  box-shadow:var(--lift);transition:.15s;
+}
+.send-btn:hover{transform:translate(-2px,-2px);box-shadow:var(--lift-hover);}
+
+.quick-connect{display:flex;flex-direction:column;gap:14px;}
+.qc-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:var(--white);border:1px solid var(--line);padding:18px 22px;
+  text-decoration:none;color:var(--ink);box-shadow:var(--lift);transition:.15s;
+}
+.qc-btn:hover{transform:translate(-2px,-2px);box-shadow:var(--lift-hover);}
+.qc-btn .qc-label{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--denim);display:block;margin-bottom:4px;}
+.qc-btn .qc-value{font-family:var(--font-display);font-size:17px;color:var(--ink);}
+.qc-btn .qc-arrow{font-family:var(--font-body);font-size:18px;color:var(--denim);}
+
+.status-ticket{
+  margin-top:26px;background:var(--cream);border:1px dashed var(--denim);padding:20px 22px;
+  position:relative;
+}
+.status-ticket::before,.status-ticket::after{
+  content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;
+  background:var(--paper);transform:translateY(-50%);
+}
+.status-ticket::before{left:-9px;}
+.status-ticket::after{right:-9px;}
+.status-ticket .st-label{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--denim);margin-bottom:6px;}
+.status-ticket .st-value{font-family:var(--font-display);font-size:19px;color:var(--ink);margin-bottom:4px;}
+.status-ticket .st-sub{font-family:var(--font-mono);font-size:11px;color:var(--ink);opacity:.75;}
+
+footer{
+  padding:30px 8vw 40px;text-align:center;
+  font-family:var(--font-mono);font-size:12px;color:var(--denim);letter-spacing:.08em;text-transform:uppercase;
+}
+
+/* ---------- back to top button ---------- */
+.back-to-top{
+  position:fixed;bottom:28px;right:28px;z-index:55;
+  width:46px;height:46px;border:1px solid var(--line);background:var(--cream);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--lift);cursor:var(--cursor-star);
+  opacity:0;pointer-events:none;transform:translateY(8px);
+  transition:opacity .2s ease, transform .2s ease;
+}
+.back-to-top.visible{opacity:1;pointer-events:auto;transform:translateY(0);}
+.back-to-top:hover{transform:translate(-1px,-1px);box-shadow:var(--lift-hover);}
+.back-to-top .bt-arrow{
+  width:12px;height:12px;border-top:2px solid var(--ink);border-right:2px solid var(--ink);
+  transform:rotate(-45deg);margin-top:3px;
+}
+@media (max-width:480px){
+  .back-to-top{width:40px;height:40px;bottom:18px;right:18px;}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:820px){
+  .about-grid{grid-template-columns:1fr;}
+  .work-card{grid-template-columns:1fr;}
+  .contact-wrap{grid-template-columns:1fr;}
+  .skills-grid{gap:28px;}
+  section{padding:100px 6vw 50px;}
+}
+
+/* ================================================================
+   SCRAPBOOK DETAILS
+   ================================================================ */
+
+/* ---------- handwritten margin annotations ---------- */
+.margin-note{
+  position:absolute;
+  font-family:var(--font-script);
+  color:var(--denim);
+  font-size:23px;
+  line-height:1.2;
+  pointer-events:none;
+  white-space:nowrap;
+  z-index:4;
+  opacity:.9;
+}
+.margin-note.small{font-size:20px;}
+.margin-note .mn-arrow{
+  display:inline-block;
+  font-family:var(--font-body);
+}
+@media (max-width:820px){
+  /* handwritten notes get crowded on small screens — hide rather than overlap content */
+  .margin-note{display:none;}
+}
+
+/* ---------- small hand-drawn doodles ---------- */
+.doodle{
+  display:inline-flex;
+  width:22px;height:22px;
+  vertical-align:middle;
+  color:var(--denim);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+  flex:none;
+}
+.doodle svg{width:100%;height:100%;display:block;}
+.doodle:hover{transform:rotate(-12deg) scale(1.18);}
+.doodle.doodle-static:hover{transform:none;}
+.title-doodle{margin-left:12px;}
+.sec-title{display:flex;align-items:center;flex-wrap:wrap;gap:2px;}
+
+/* ---------- tilts ---------- */
+.tilt-a{transform:rotate(-1deg);}
+.tilt-b{transform:rotate(1.5deg);}
+.tilt-c{transform:rotate(-1.5deg);}
+.tilt-d{transform:rotate(1deg);}
+
+/* ---------- pixel visitor counter ---------- */
+.visitor-counter{
+  display:inline-flex;align-items:center;gap:10px;
+  margin:0 auto 16px;padding:10px 16px;
+  background:var(--white);border:1px solid var(--line);
+  box-shadow:var(--lift);
+  transform:rotate(-1deg);
+  font-family:var(--font-pixel);
+  width:fit-content;
+}
+.visitor-counter .vc-label{font-size:11px;color:var(--denim);line-height:1.55;text-align:left;letter-spacing:.02em;}
+.visitor-counter .vc-num{font-size:13px;color:var(--ink);letter-spacing:.06em;}
+.footer-note{
+  margin-top:10px;font-family:var(--font-mono);font-size:11px;color:var(--denim);
+  opacity:.65;letter-spacing:.05em;
+}
+
+/* ---------- "currently..." memo card ---------- */
+.currently-card{
+  margin-top:30px;
+  background:var(--cream-2);
+  border:1px solid var(--line);
+  box-shadow:var(--lift);
+  padding:20px 24px;
+  max-width:400px;
+  transform:rotate(1deg);
+  position:relative;
+}
+.currently-card::before{
+  content:"";position:absolute;top:-9px;left:28px;width:34px;height:14px;
+  background:var(--powder-2);opacity:.85;transform:rotate(-4deg);
+  box-shadow:0 2px 4px rgba(15,42,67,.15);
+}
+.currently-card .cur-title{
+  font-family:var(--font-script);font-size:28px;color:var(--ink);margin-bottom:8px;
+}
+.cur-row{
+  font-family:var(--font-mono);font-size:13px;color:var(--ink);
+  padding:5px 0;display:flex;flex-direction:column;gap:1px;
+}
+.cur-row .cur-key{color:var(--denim);text-transform:lowercase;letter-spacing:.02em;white-space:nowrap;}
+.cur-row .cur-val{color:var(--ink);}
+
+/* ---------- sticker collection ---------- */
+.sticker-cluster{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 6px;
+  margin-top:36px;padding-top:26px;border-top:1px dashed var(--line);
+}
+.sticker{
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 13px;border:1px solid var(--line);color:var(--ink);
+  box-shadow:var(--lift);background:var(--white);
+  display:inline-flex;align-items:center;gap:5px;
+}
+.sticker.round{border-radius:50%;padding:14px;aspect-ratio:1/1;justify-content:center;text-align:center;font-size:11px;line-height:1.15;}
+.sticker.pill{border-radius:20px;}
+.sticker.star-sticker{background:var(--denim);color:var(--cream);border-color:var(--denim);}
+.sticker.icon-sticker{padding:9px 12px;}
+.sticker.icon-sticker svg{width:16px;height:16px;}
+.sticker:nth-child(1){transform:rotate(-4deg);}
+.sticker:nth-child(2){transform:rotate(3deg);margin-left:-8px;}
+.sticker:nth-child(3){transform:rotate(-2deg);}
+.sticker:nth-child(4){transform:rotate(4deg);margin-left:-6px;}
+.sticker:nth-child(5){transform:rotate(-3deg);}
+.sticker:nth-child(6){transform:rotate(2deg);margin-left:-8px;}
+.sticker:nth-child(7){transform:rotate(-5deg);}
+.sticker:nth-child(8){transform:rotate(3deg);margin-left:-6px;}
+.sticker:nth-child(9){transform:rotate(-2deg);}
+
+/* ---------- taped / scrap project assets ---------- */
+.washi-top{overflow:visible !important;}
+.washi-top::before{
+  content:"";position:absolute;top:-11px;left:50%;
+  transform:translateX(-50%) rotate(-3deg);
+  width:86px;height:24px;background:var(--powder-2);opacity:.82;
+  box-shadow:0 2px 5px rgba(15,42,67,.15);z-index:5;pointer-events:none;
+}
+.taped-photo{overflow:visible !important;}
+.taped-photo::before,.taped-photo::after{
+  content:"";position:absolute;top:-9px;width:64px;height:22px;
+  background:rgba(199,217,232,0.8);z-index:5;pointer-events:none;
+  box-shadow:0 2px 4px rgba(15,42,67,.12);
+}
+.taped-photo::before{left:8px;transform:rotate(-6deg);}
+.taped-photo::after{right:8px;transform:rotate(6deg);}
+.paperclip-photo{overflow:visible !important;}
+.paperclip-photo::before{
+  content:"";position:absolute;top:-16px;left:20px;
+  width:16px;height:30px;border:3px solid var(--ink);border-radius:8px;
+  background:transparent;transform:rotate(-10deg);z-index:5;pointer-events:none;
+}
+.scrap-photo{
+  transform:rotate(-1.4deg);
+  clip-path:polygon(0 0,100% 0,100% 93%,93% 100%,0 100%);
+  border:5px solid var(--white);
+}
+
+/* ---------- hand-drawn underline interaction ---------- */
+.hd-underline{
+  position:relative;
+  cursor:var(--cursor-star);
+}
+.hd-underline::after{
+  content:"";
+  position:absolute;left:1%;right:100%;bottom:-3px;height:7px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M1 6 Q 12 1 24 6 T 48 6 T 72 6 T 99 6' stroke='%234B2F22' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center/100% 100%;
+  transition:right .4s cubic-bezier(.2,.8,.2,1);
+}
+.hd-underline:hover::after{right:1%;}
+
+/* ---------- archive / opened-file metadata ---------- */
+.archive-meta{
+  scroll-margin-top:150px;
+  display:flex;flex-wrap:wrap;gap:4px 18px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--denim);opacity:.8;
+  padding-bottom:11px;margin-bottom:16px;border-bottom:1px dashed var(--line);
+}
+.archive-meta b{color:var(--ink);font-weight:700;}
+.archive-meta .am-status{color:#3d7a4f;}
+
+/* ---------- mini verification stamp ---------- */
+.mini-stamp{
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  width:56px;height:56px;border:2px dashed var(--denim);border-radius:50%;
+  font-family:var(--font-pixel);font-size:11px;color:var(--denim);text-align:center;
+  transform:rotate(-8deg);flex:none;background:var(--paper);
+}
+
+/* ---------- easter eggs ---------- */
+.pixel-star{
+  position:absolute;width:5px;height:9px;pointer-events:none;z-index:40;border-radius:1px;
+  background:var(--powder);
+}
+@keyframes starBurst{
+  0%{transform:translate(0,0) scale(1);opacity:1;}
+  100%{transform:var(--burst-end) scale(0.4);opacity:0;}
+}
+.smiski-figure-wrap{cursor:var(--cursor-star);}
+.smiski-hang.poked .smiski-figure-wrap{
+  animation:smiskiPoke .6s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes smiskiPoke{
+  0%{transform:rotate(0deg);}
+  25%{transform:rotate(-22deg) translateY(3px);}
+  55%{transform:rotate(16deg);}
+  80%{transform:rotate(-6deg);}
+  100%{transform:rotate(0deg);}
+}
+.egg-msg{
+  position:absolute;
+  font-family:var(--font-script);font-size:22px;color:var(--denim);
+  white-space:nowrap;pointer-events:none;z-index:41;
+  opacity:0;transform:translateY(6px) rotate(-3deg);
+  transition:opacity .3s ease, transform .3s ease;
+}
+/* ================================================================
+   MY WORK PAGE REDESIGN — "personal archive"
+   ================================================================ */
+
+/* ---------- MY WORK INTRO ---------- */
+.work-intro-v2{
+  display:grid;grid-template-columns:1fr;gap:40px;align-items:start;
+  margin-bottom:54px;position:relative;
+}
+.work-intro-v2 .wi-copy{max-width:62ch;}
+.work-intro-v2 .wi-copy p{font-family:var(--font-body);font-size:16px;line-height:1.7;color:var(--ink);margin:0;}
+.work-intro-collage{position:relative;height:200px;}
+.wi-collage-photo{
+  position:absolute;background:var(--white);padding:8px 8px 26px;box-shadow:var(--shadow);
+  width:190px;transform:rotate(4deg);right:0;top:6px;
+}
+.wi-collage-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;}
+.wi-collage-photo .wi-cap{font-family:var(--font-script);font-size:14px;text-align:center;color:var(--ink);padding-top:4px;}
+.wi-collage-tape{
+  position:absolute;top:-8px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:60px;height:20px;background:var(--powder-2);opacity:.85;z-index:2;
+}
+.wi-empty-slot{
+  position:absolute;right:6px;top:10px;width:170px;height:150px;
+  border:1.5px dashed var(--denim);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  transform:rotate(-3deg);background:rgba(255,255,255,0.4);
+}
+.wi-empty-slot .wi-sticky{
+  font-family:var(--font-script);font-size:16px;color:var(--denim);line-height:1.3;padding:14px;
+}
+@media (max-width:820px){
+  .work-intro-v2{grid-template-columns:1fr;gap:20px;}
+  .work-intro-collage{display:none;}
+}
+
+/* ---------- FEATURED CASE STUDIES ---------- */
+.work-subhead{
+  display:flex;align-items:baseline;gap:12px;margin:0 0 6px;flex-wrap:wrap;
+}
+.work-subhead h3{
+  font-family:var(--font-display);font-weight:400;font-size:22px;color:var(--ink);margin:0;
+  display:flex;align-items:center;gap:9px;
+}
+.work-subhead .wsh-icon{font-size:17px;color:var(--denim);}
+.work-section-note{
+  font-family:var(--font-script);font-size:21px;color:var(--denim);opacity:.9;margin-left:auto;
+}
+.featured-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+  margin:26px 0 58px;
+}
+@media (max-width:980px){ .featured-grid{grid-template-columns:1fr 1fr;} }
+@media (max-width:680px){ .featured-grid{grid-template-columns:1fr;} }
+
+.feat-card{
+  background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow);
+  padding:18px 18px 22px;cursor:var(--cursor-star);
+  transition:transform .18s ease, box-shadow .18s ease;
+  display:flex;flex-direction:column;position:relative;
+}
+.feat-card:hover{transform:translateY(-4px);box-shadow:0 24px 46px rgba(15,42,67,0.28);}
+.feat-card:hover .feat-collage img{transform:rotate(0deg) scale(1.02);}
+.feat-card:hover .fc-cta{text-decoration:underline;}
+.feat-num{
+  font-family:var(--font-pixel);font-size:12px;font-weight:700;color:var(--denim);
+  background:var(--ink);color:var(--cream);display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;margin-bottom:14px;
+}
+.feat-collage{position:relative;height:168px;margin-bottom:16px;}
+.feat-collage img{
+  transition:transform .3s ease;display:block;object-fit:cover;
+  position:absolute;box-shadow:0 8px 18px rgba(15,42,67,.18);border:4px solid var(--white);
+}
+.feat-collage .fc-main{width:74%;height:100%;left:0;top:0;transform:rotate(-2deg);z-index:1;object-fit:contain;background:var(--white);}
+.feat-collage.is-photo .fc-main{object-fit:cover;}
+.feat-collage .fc-detail{width:44%;height:60%;right:0;bottom:0;transform:rotate(3deg);z-index:2;}
+.feat-collage .fc-tape{
+  position:absolute;top:-6px;left:20px;width:52px;height:18px;background:var(--powder-2);
+  opacity:.85;z-index:3;transform:rotate(-4deg);
+}
+.feat-collage .fc-clip{position:absolute;top:-14px;right:36%;width:20px;height:32px;z-index:3;}
+.feat-collage .fc-clip svg{width:100%;height:100%;}
+.feat-card h4{font-family:var(--font-display);font-size:19px;color:var(--ink);margin:0 0 4px;}
+.feat-card .fc-sub{font-family:var(--font-mono);font-size:12px;color:var(--denim);text-transform:uppercase;letter-spacing:.05em;margin-bottom10px;margin-bottom:10px;}
+.fc-cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.fc-cats span{
+  font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;
+  color:var(--denim);border:1px solid var(--line);padding:3px 7px;
+}
+.fc-cta{
+  margin-top:auto;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--ink);font-weight:700;
+}
+.feat-card:nth-child(1){transform:rotate(-0.6deg);}
+.feat-card:nth-child(2){transform:rotate(0.5deg);}
+.feat-card:nth-child(3){transform:rotate(-0.4deg);}
+.feat-card:nth-child(1):hover, .feat-card:nth-child(2):hover, .feat-card:nth-child(3):hover{transform:translateY(-4px) rotate(0deg);}
+.feat-micro-note{
+  position:absolute;font-family:var(--font-script);font-size:14px;color:var(--denim);
+  pointer-events:none;z-index:4;
+}
+
+/* ---------- ARCHIVE ---------- */
+.archive-head{margin-top:10px;}
+.archive-groups{margin-top:24px;}
+.archive-group{margin-bottom:38px;}
+.archive-group-top{
+  display:flex;align-items:baseline;gap:10px;margin-bottom:16px;flex-wrap:wrap;
+}
+.archive-group-top .agt-label{
+  font-family:var(--font-mono);font-size:11px;color:var(--denim);text-transform:uppercase;letter-spacing:.1em;
+}
+.archive-group-top .agt-count{
+  font-family:var(--font-mono);font-size:11px;color:var(--ink);opacity:.55;margin-left:auto;text-transform:uppercase;letter-spacing:.05em;
+}
+.archive-group-top::after{content:"";flex:1;height:1px;background:var(--line);order:1;min-width:20px;}
+
+/* ---------- ARCHIVE FOLDERS ---------- */
+.folder-row{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch;}
+.folder-row.folders-lg > .folder-wrap, .folder-row.folders-lg > .work-tab{width:calc(50% - 10px);}
+.folder-row.folders-sm > .folder-wrap, .folder-row.folders-sm > .work-tab{width:calc(20% - 16px);min-width:170px;flex:1 1 170px;}
+.folder-row.folders-md > .folder-wrap, .folder-row.folders-md > .work-tab{width:calc(33.333% - 14px);min-width:220px;flex:1 1 220px;}
+
+.folder-wrap{position:relative;}
+
+/* photo tucked behind the folder, peeking out past its edge */
+.wt-photo-peek{
+  position:absolute;top:-16px;right:-14px;width:72px;height:72px;z-index:0;
+  transform:rotate(9deg);
+}
+.wt-photo-peek img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  border:3px solid var(--white);box-shadow:0 6px 14px rgba(15,42,67,.25);
+}
+.wt-photo-peek.peek-left{right:auto;left:-14px;transform:rotate(-9deg);}
+
+.work-tab{
+  /* archive folder card look — replaces old pill-tab appearance */
+  position:relative;
+  z-index:1;
+  text-align:left;
+  font-family:var(--font-body);
+  padding:0;
+  background:var(--cream-2);
+  border:1px solid rgba(107,74,53,.22);
+  cursor:var(--cursor-star);
+  box-shadow:var(--lift);
+  transition:transform .15s ease, box-shadow .15s ease;
+  overflow:visible;
+  text-transform:none;
+  letter-spacing:normal;
+  color:var(--ink);
+  width:100%;
+  display:block;
+}
+.work-tab:hover{transform:translate(-2px,-2px);box-shadow:var(--lift-hover);}
+.work-tab.active{
+  background:var(--cream-2);
+  box-shadow:var(--lift);
+}
+.work-tab::before{
+  /* folder tab flap */
+  content:"";position:absolute;top:-10px;left:16px;width:52px;height:12px;
+  background:inherit;border:1px solid rgba(107,74,53,.22);border-bottom:none;
+  border-radius:4px 4px 0 0;
+}
+.wt-inner{padding:14px 15px 12px;position:relative;}
+.wt-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-pixel);font-size:11px;color:var(--cream);background:var(--denim);
+  width:20px;height:20px;margin-bottom:8px;
+}
+.wt-name{font-family:var(--font-display);font-weight:400;font-size:15.5px;color:var(--ink);line-height:1.2;}
+.wt-role{font-family:var(--font-mono);font-size:11px;color:var(--denim);text-transform:uppercase;letter-spacing:.04em;margin-top:4px;line-height:1.4;}
+.wt-count{
+  margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);
+  font-family:var(--font-mono);font-size:12px;color:var(--ink);text-transform:uppercase;letter-spacing:.04em;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.wt-count .wtc-arrow{transition:transform .15s ease;}
+.work-tab:hover .wt-count .wtc-arrow{transform:translate(2px,-2px);}
+.wt-clip{position:absolute;top:-14px;right:10px;width:14px;height:24px;z-index:3;}
+.wt-clip svg{width:100%;height:100%;}
+.wt-doodle{position:absolute;top:10px;right:12px;width:16px;height:16px;color:var(--denim);opacity:.7;}
+.wt-doodle svg{width:100%;height:100%;}
+
+@media (max-width:820px){
+  .folder-row.folders-lg > .folder-wrap, .folder-row.folders-lg > .work-tab,
+  .folder-row.folders-sm > .folder-wrap, .folder-row.folders-sm > .work-tab,
+  .folder-row.folders-md > .folder-wrap, .folder-row.folders-md > .work-tab{width:100%;}
+}
+@media (max-width:480px){
+  .wt-photo-peek{width:56px;height:56px;top:-12px;right:-10px;}
+  .wt-photo-peek.peek-left{left:-10px;}
+}
+
+/* ---------- EXPERIENCE CASE STUDIES (opened file) ---------- */
+.exp-open-label{
+  font-family:var(--font-mono);font-size:11px;color:var(--denim);text-transform:uppercase;
+  letter-spacing:.08em;opacity:.7;margin-bottom:6px;
+}
+
+.work-body{scroll-margin-top:150px;}
+/* ---------- PROJECT AT A GLANCE ---------- */
+.glance-head{
+  grid-column:1/-1;
+  font-family:var(--font-mono);font-size:12px;color:var(--denim);text-transform:uppercase;
+  letter-spacing:.1em;margin:22px 0 0;
+}
+.glance-strip{
+  grid-column:1/-1;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 28px;
+  background:var(--paper-2);border:1px solid var(--line);padding:20px 24px;margin:18px 0 26px;
+}
+.glance-item .gl-label{
+  font-family:var(--font-mono);font-size:11px;color:var(--denim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;
+}
+.glance-item .gl-value{font-family:var(--font-body);font-size:13.5px;color:var(--ink);line-height:1.5;}
+.glance-item .gl-value span{
+  display:inline-block;margin:0 6px 6px 0;
+  font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.03em;
+  border:1px solid var(--line);padding:3px 8px;background:var(--white);
+}
+
+/* ---------- PROCESS ---------- */
+.process-head{
+  grid-column:1/-1;
+  font-family:var(--font-mono);font-size:12px;color:var(--denim);text-transform:uppercase;
+  letter-spacing:.1em;margin:0;
+  scroll-margin-top:150px;
+}
+.process-strip{
+  grid-column:1/-1;
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  margin:12px 0 30px;
+}
+.process-step{
+  display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;width:92px;
+}
+.process-step .ps-icon{
+  width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--denim);background:var(--white);
+}
+.process-step .ps-icon svg{width:16px;height:16px;}
+.process-step .ps-label{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink);}
+.process-arrow{color:var(--denim);opacity:.55;font-size:14px;flex:none;}
+@media (max-width:600px){
+  .process-strip{flex-direction:column;align-items:flex-start;}
+  .process-arrow{transform:rotate(90deg);align-self:flex-start;margin-left:16px;}
+}
+
+/* ---------- SELECTED WORK (heading dividers reused above existing galleries) ---------- */
+.selected-work-head{
+  font-family:var(--font-mono);font-size:12px;color:var(--denim);text-transform:uppercase;
+  letter-spacing:.1em;margin:14px 0 0;padding-top:22px;border-top:1px dashed var(--line);
+  grid-column:1/-1;
+  scroll-margin-top:150px;
+}
+
+.selected-work-head + .work-gallery{border-top:none;padding-top:4px;margin-top:0;}
+@media (min-width:821px){ .folder-row.folders-md > .folder-wrap, .folder-row.folders-md > .work-tab{max-width:calc(33.333% - 14px);} }
+@media (max-width:820px){ .hero .washi{display:none;} }
+/* ---------- RESULTS ---------- */
+.results-strip{
+  grid-column:1/-1;
+  display:flex;flex-wrap:wrap;gap:28px;
+  margin:8px 0 4px;padding:22px 24px;
+  background:var(--white);border:1px dashed var(--denim);
+  scroll-margin-top:150px;
+}
+.result-stat{min-width:120px;}
+.result-stat .rs-num{font-family:var(--font-display);font-weight:400;font-size:26px;color:var(--ink);}
+.result-stat .rs-label{font-family:var(--font-mono);font-size:11px;color:var(--denim);text-transform:uppercase;letter-spacing:.05em;margin-top:2px;}
+
+/* ---------- WHAT I LEARNED ---------- */
+.learned-card{
+  grid-column:1/-1;
+  background:var(--cream-2);border:1px solid var(--line);box-shadow:var(--lift);
+  padding:18px 22px;margin-top:8px;max-width:520px;transform:rotate(-0.6deg);
+}
+.learned-card .lc-title{font-family:var(--font-script);font-size:24px;color:var(--ink);margin-bottom:6px;}
+.learned-card p{font-family:var(--font-body);font-size:13.5px;line-height:1.6;color:var(--ink);margin:0;}
+
+/* ---------- shared scrapbook micro-details ---------- */
+.file-checkmark{color:#3d7a4f;}
+/* ================================================================
+   CASE STUDY VIEW SWITCHING (My Work overview <-> dedicated case study)
+   ================================================================ */
+.work-cards{display:none;}
+.work-cards.open{display:block;}
+.case-toolbar{display:none;}
+#page-work.case-open .work-overview{display:none;}
+#page-work.case-open .case-toolbar{display:flex;}
+
+.case-toolbar{
+  align-items:center;gap:16px;flex-wrap:wrap;
+  position:sticky;top:71px;z-index:20;
+  margin:0 0 28px;padding:10px 0;
+  background:var(--paper);
+  border-bottom:1px dashed var(--line);
+}
+.back-to-work-btn{
+  font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;
+  background:var(--cream);border:1px solid var(--line);color:var(--ink);
+  padding:9px 14px;cursor:var(--cursor-star);box-shadow:var(--lift);
+  transition:transform .15s ease, box-shadow .15s ease;flex:none;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.back-to-work-btn:hover{transform:translate(-1px,-1px);box-shadow:var(--lift-hover);}
+.back-to-work-btn:focus-visible, .cfn-side:focus-visible, .cfn-archive:focus-visible,
+.feat-card:focus-visible, .work-tab:focus-visible, .case-subnav a:focus-visible{
+  outline:2px solid var(--denim-2);outline-offset:2px;
+}
+.btw-arrow{font-family:var(--font-body);}
+
+.case-subnav{
+  display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;
+  -ms-overflow-style:none;scrollbar-width:none;
+}
+.case-subnav::-webkit-scrollbar{display:none;}
+.case-subnav a{
+  flex:none;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--denim);text-decoration:none;padding:7px 11px;white-space:nowrap;
+  border:1px solid var(--line);background:var(--white);
+}
+.case-subnav a:hover{border-color:var(--denim);color:var(--ink);}
+
+/* ---------- case-study prev/next footer nav ---------- */
+.case-footer-nav{
+  display:none;
+  align-items:stretch;gap:14px;margin-top:50px;padding-top:24px;border-top:1px dashed var(--line);
+  flex-wrap:wrap;
+}
+#page-work.case-open .case-footer-nav{display:flex;}
+.cfn-side{
+  flex:1;min-width:180px;display:flex;align-items:center;gap:10px;
+  font-family:var(--font-mono);background:var(--white);border:1px solid var(--line);
+  padding:12px 16px;cursor:var(--cursor-star);box-shadow:var(--lift);
+  transition:transform .15s ease, box-shadow .15s ease;color:var(--ink);text-align:left;
+}
+.cfn-side:hover{transform:translate(-1px,-1px);box-shadow:var(--lift-hover);}
+.cfn-side.cfn-next{justify-content:flex-end;text-align:right;}
+.cfn-side[hidden]{visibility:hidden;pointer-events:none;}
+.cfn-label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--denim);}
+.cfn-name{display:block;font-size:12px;color:var(--ink);margin-top:2px;font-family:var(--font-body);font-weight:600;}
+.cfn-arrow{font-size:15px;color:var(--denim);flex:none;}
+.cfn-archive{
+  flex:none;align-self:center;
+  font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--denim);background:none;border:1px dashed var(--denim);padding:10px 16px;
+  cursor:var(--cursor-star);
+}
+.cfn-archive:hover{color:var(--ink);border-color:var(--ink);}
+
+@media (max-width:600px){
+  .case-toolbar{top:57px;gap:10px;}
+  .cfn-side{min-width:0;}
+  .cfn-label{font-size:11px;}
+  .cfn-name{font-size:11px;}
+  /* keep the archive compact and reduce decorative clutter on small screens */
+  .wt-photo-peek{display:none;}
+  .wt-clip{display:none;}
+}
+
+/* ================================================================
+   UNIFORM SYSTEM: one type scale, one label, one tag, one card,
+   two buttons. Everything below overrides the one-off styles above.
+   ================================================================ */
+:root{
+  --fs-label:12px; --ls-label:.1em;
+  --fs-small:14.5px; --fs-body:16px;
+  --fs-h5:17px; --fs-h4:20px; --fs-h3:26px;
+  --radius:2px;
+  --pad-card:40px; --pad-panel:20px 24px;
+}
+
+/* 1 · labels: typed, small caps-style, brown pencil */
+.sec-eyebrow,.wnum,.wrole,.wtags-label,.glance-head,.process-head,.selected-work-head,
+.gl-label,.rs-label,.ac-eyebrow,.cmeta,.qc-label,.st-label,.st-sub,.agt-label,.agt-count,
+.wt-role,.gallery-head span,.cfn-label,.fe-title,.tab-sub,.badge-role,.badge .badge-top,
+.contact-line span:first-child,.about-stats div,.cur-row .cur-key,.cert-modal-cap,
+.exp-open-label,.glance-item .gl-label{
+  font-family:var(--font-mono);font-size:var(--fs-label);letter-spacing:var(--ls-label);
+  text-transform:uppercase;font-weight:400;line-height:1.5;color:var(--denim);opacity:1;
+}
+.about-stats div{font-weight:700;}
+/* labels that are actions */
+.fc-cta,.wt-count,.ac-link,.fe-open{
+  font-family:var(--font-mono);font-size:var(--fs-label);letter-spacing:var(--ls-label);
+  text-transform:uppercase;font-weight:700;color:var(--ink);text-decoration:none;
+}
+
+/* 2 · tags */
+.wtags,.fc-cats{gap:6px;}
+.wtags span,.fc-cats span,.glance-item .gl-value span{
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--denim);background:transparent;border:1px solid var(--line);
+  padding:4px 9px;margin:0;border-radius:var(--radius);line-height:1.4;
+}
+
+/* 3 · headings (all Young Serif, one weight) */
+.sec-title{margin-bottom:32px;}
+.work-subhead h3{font-size:var(--fs-h3);font-family:var(--font-display);font-weight:400;}
+.work-body h3{font-size:clamp(28px,3.2vw,36px);line-height:1.15;font-weight:400;margin:6px 0 6px;}
+.feat-card h4,.gallery-head h4,.skill-cat h3,.stamp-card h3,.cert-stub .cname,.status-ticket .st-value{
+  font-family:var(--font-display);font-size:var(--fs-h4);font-weight:400;line-height:1.25;color:var(--ink);
+}
+.wt-name,.article-card h5,.qc-btn .qc-value,.badge .badge-name,.cfn-name{
+  font-family:var(--font-display);font-size:var(--fs-h5);font-weight:400;line-height:1.3;color:var(--ink);
+}
+.result-stat .rs-num{font-size:32px;font-weight:400;line-height:1.1;}
+.skill-cat h3::before{display:none;}
+
+/* 4 · body text */
+.about-copy p,.work-body p,.work-intro-v2 .wi-copy p,.work-intro p{
+  font-family:var(--font-body);font-size:var(--fs-body);line-height:1.7;color:var(--ink);
+}
+.glance-item .gl-value,.article-card p,.learned-card p,.skill-cat li,.cur-row .cur-val,.contact-line{
+  font-family:var(--font-body);font-size:var(--fs-small);line-height:1.55;color:var(--ink);opacity:1;
+}
+.contact-line{align-items:baseline;}
+.contact-line a{font-family:var(--font-body);font-size:var(--fs-small);}
+.cur-row{padding:6px 0;gap:2px;}
+
+/* 5 · surfaces: big cards, inner panels, small clickable cards */
+.feat-card,.work-card,.skills-book,.stamp-card,.contact-form{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+}
+.work-card,.skills-book,.stamp-card,.contact-form{padding:var(--pad-card);}
+.feat-card{padding:20px 20px 22px;}
+.glance-strip,.results-strip,.status-ticket,.currently-card,.learned-card{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:none;padding:var(--pad-panel);transform:none;
+}
+.status-ticket::before,.status-ticket::after{display:none;}
+.currently-card{max-width:440px;margin-top:28px;}
+.results-strip{gap:36px;}
+.article-card,.figma-embed-item,.cert-stub,.qc-btn,.cfn-side{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--lift);
+}
+.cert-stub{padding:18px 22px;}
+.cert-stub::after{display:none;}
+.qc-btn{padding:18px 22px;}
+
+/* text cards sit flat; only photos, the badge and tape stay tilted */
+.feat-card:nth-child(n),.cert-stub.tilt-a,.currently-card,.learned-card{transform:none;}
+
+/* 6 · buttons: one primary, one secondary */
+.view-link,.resume-btn,.send-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-mono);font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;font-weight:700;
+  color:var(--cream);background:var(--ink);border:1px solid var(--ink);border-radius:var(--radius);
+  padding:12px 20px;box-shadow:var(--lift);text-decoration:none;
+}
+.back-to-work-btn,.cfn-archive,.case-subnav a{
+  font-family:var(--font-mono);font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;
+  color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:9px 14px;box-shadow:none;
+}
+.back-to-work-btn:hover,.cfn-archive:hover,.case-subnav a:hover{border-color:var(--denim);color:var(--ink);transform:none;box-shadow:none;}
+
+/* one hover for everything clickable */
+.feat-card:nth-child(n):hover,.work-tab:hover,.qc-btn:hover,.cfn-side:hover,.cert-stub.has-proof:hover,
+.view-link:hover,.resume-btn:hover,.send-btn:hover{
+  transform:translateY(-2px);box-shadow:var(--lift-hover);
+}
+
+/* 7 · folders match the cards */
+.work-tab{border-radius:var(--radius);box-shadow:var(--lift);}
+.work-tab.active{box-shadow:var(--lift-hover);}
+.wt-inner{padding:16px 16px 14px;}
+.wt-count{border-top:1px dashed rgba(107,74,53,.25);}
+
+/* 8 · dividers + image placeholders */
+.about-stats,.cert-row,.work-gallery,.polaroid-scatter{border-top:1px dashed var(--line);}
+.gallery-tile{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);}
+
+/* 9 · section rhythm */
+section{padding:110px 8vw 70px;}
+.work-subhead{margin-bottom:4px;}
+.featured-grid{margin:22px 0 64px;gap:24px;}
+.archive-group{margin-bottom:40px;}
+
+@media (max-width:820px){
+  :root{--pad-card:24px;}
+  section{padding:96px 6vw 56px;}
+}
+
+/* folders: same grid, same height, footer pinned to the bottom */
+.folder-row{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;}
+.folder-row > .folder-wrap,.folder-row > .work-tab{width:auto !important;max-width:none !important;min-width:0 !important;}
+.folder-wrap{display:flex;}
+.folder-wrap > .work-tab{flex:1;}
+.work-tab{display:flex !important;flex-direction:column;}
+.wt-inner{flex:1;display:flex;flex-direction:column;}
+.wt-count{margin-top:auto;}
+.wt-role{margin-bottom:12px;}
+@media (max-width:980px){ .folder-row{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:600px){ .folder-row{grid-template-columns:1fr;} }
+/* card footers line up */
+.feat-card .fc-cats{margin-bottom:18px;}
+.article-card .ac-link{margin-top:auto;padding-top:6px;}
+.cert-stub.has-proof .cmeta::after{content:" · view ↗";text-decoration:none;font-weight:700;color:var(--ink);}
+.glance-head{margin:24px 0 10px;}
+.glance-strip,.results-strip{margin:0 0 8px;}
+.results-strip{grid-column:1/-1;}
+
+.currently-card::before{display:none;}
+.currently-card .cur-title,.learned-card .lc-title{
+  font-family:var(--font-display);font-size:var(--fs-h4);font-weight:400;line-height:1.25;color:var(--ink);margin-bottom:6px;
+}
+
+.about-stats div b{font-family:var(--font-body);font-weight:500;font-size:16px;line-height:1.45;color:var(--ink);margin-top:6px;}
+
+.featured-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+.feat-collage{height:190px;}
+@media (max-width:980px){ .featured-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:680px){ .featured-grid{grid-template-columns:1fr;} .feat-collage{height:180px;} }
+
+.work-section-note{font-family:var(--font-mono);font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--denim);opacity:1;}
+</style>
+</head>
+<body>
+
+
+<!-- top bar -->
+<div class="topbar">
+  <div class="brand"><span class="dot"></span>LIAN DUNN<span class="brand-sub"> — DIGITAL MARKETING PORTFOLIO</span></div>
+  <div class="topbar-right">
+    <button class="home-btn" id="homeBtn" aria-label="Go to homepage">Home</button>
+    <button class="home-btn" id="workBtn" aria-label="Go to My Work">Work</button>
+    <button class="home-btn" id="contactBtn" aria-label="Go to Contact">Contact</button>
+    <a class="home-btn resume-link" href="assets/Lian-Dunn-Resume.pdf" download="Lian-Dunn-Resume.pdf">Resume ↓</a>
+    <button class="burger" id="burgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</div>
+
+<!-- folder flyout nav -->
+<div class="nav-overlay" id="navOverlay">
+  <button class="close-x" id="closeNav" aria-label="Close menu">×</button>
+  <div class="folder-fan">
+    <div class="folder-stack">
+      <a class="folder-tab" style="--i:0" data-page="home" data-scroll="hero">
+        <span class="tab-chip">
+          <span class="tab-title">Home</span>
+        </span>
+      </a>
+      <a class="folder-tab" style="--i:1" data-page="home" data-scroll="about">
+        <span class="tab-chip">
+          <span class="tab-title">About Me</span>
+          <span class="tab-sub">Who I am</span>
+        </span>
+      </a>
+      <a class="folder-tab" style="--i:2" data-page="home" data-scroll="skills">
+        <span class="tab-chip">
+          <span class="tab-title">Skills &amp; Certifications</span>
+          <span class="tab-sub">Tools + training</span>
+        </span>
+      </a>
+      <a class="folder-tab" style="--i:3" data-page="work">
+        <span class="tab-chip">
+          <span class="tab-title">My Work</span>
+          <span class="tab-sub">9 projects</span>
+        </span>
+      </a>
+      <a class="folder-tab" style="--i:4" data-page="contact">
+        <span class="tab-chip">
+          <span class="tab-title">Contact</span>
+          <span class="tab-sub">Email, LinkedIn, resume</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HOME PAGE ============ -->
+<div class="page active" id="page-home">
+
+  <section class="hero" id="hero">
+    <div class="washi" style="top:110px;left:6%;transform:rotate(-8deg);"></div>
+    <div class="washi" style="top:160px;right:8%;transform:rotate(10deg);"></div>
+
+    <h1>Lian Dunn</h1>
+    <div class="sub"><b>Marketing</b> · UConn, Class of 2027</div>
+    <a class="resume-btn" href="assets/Lian-Dunn-Resume.pdf" download="Lian-Dunn-Resume.pdf">Download my resume <span aria-hidden="true">↓</span></a>
+
+    <div class="lanyard-wrap">
+      <div class="lanyard-string"></div>
+      <div class="badge-swing">
+        <div class="badge-clip"></div>
+        <div class="badge" id="idBadge">
+          <div class="egg-msg" id="badgeMsg" style="top:-26px;left:50%;transform:translateX(-50%) rotate(-3deg);">Omg, you found this!</div>
+          <div class="badge-top"><span>UCONN</span><span>CLASS OF '27</span></div>
+          <div class="badge-photo">
+            <img src="assets/lian-headshot.jpg" alt="Lian Dunn">
+          </div>
+          <div class="badge-name">Lian Dunn</div>
+          <div class="badge-role">Marketing · Brand · Content</div>
+          <div class="badge-barcode"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">Scroll<div class="arrow"></div></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <h2 class="sec-title">About Me</h2>
+      <div class="about-grid">
+        <div class="polaroid">
+          <div class="paperclip">
+            <svg viewBox="0 0 34 56" fill="none"><path d="M8 6c0-3 3-5 6-5s6 2 6 5v34a9 9 0 0 1-18 0V16" stroke="#0F2A43" stroke-width="3"/></svg>
+          </div>
+          <div class="photo" id="aboutBigPhoto"><img src="assets/about-big.jpg" alt="Lian Dunn"></div>
+          <div class="smiski-hang" id="smiskiHang">
+            <div class="smiski-string"></div>
+            <div class="smiski-figure-wrap" id="smiskiClickTarget">
+              <img class="smiski-figure" src="assets/smiski.png" alt="Click for a surprise">
+            </div>
+            <div class="egg-msg" id="smiskiMsg" style="bottom:70px;right:-10px;">You found him!</div>
+          </div>
+        </div>
+        <div class="about-copy">
+          <p>Hi, I'm Lian! I'm a senior at UConn studying Marketing (Digital Marketing &amp; Analytics) with a minor in Software Design.</p>
+          <p>Right now I'm making recruiting content for the Infosys InStep internship program, running social for the <span class="hd-underline">Thrift Den</span> (the free thrift store I co-founded on campus), and selling press-on nails through my own brand, <span class="hd-underline">Pressed Petals</span>.</p>
+          <p>The work I like most is where the creative side and the numbers side meet: making something, seeing how people actually respond to it, and using that to make the next one better.</p>
+          <div class="about-stats">
+            <div>Focus<b>Marketing, Brand Content, &amp; Data Analytics</b></div>
+            <div>Based In<b>Storrs, CT</b></div>
+            <div>Looking for<b>Full-time marketing roles</b></div>
+          </div>
+
+          <div class="currently-card">
+            <div class="cur-title">Currently</div>
+            <div class="cur-row"><span class="cur-key">Learning</span><span class="cur-val">Advanced SQL + React Native</span></div>
+            <div class="cur-row"><span class="cur-key">Working on</span><span class="cur-val">Growing Pressed Petals &amp; this portfolio</span></div>
+            <div class="cur-row"><span class="cur-key">Outside of work</span><span class="cur-val">The gym, collecting Hironos &amp; Smiskis, and thrifting</span></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-inner">
+      <h2 class="sec-title">Skills &amp; Certifications</h2>
+      <div class="skills-book">
+        <div class="skills-grid">
+          <div class="skill-cat">
+            <h3>Design &amp; Content</h3>
+            <ul id="skillsDesign"></ul>
+          </div>
+          <div class="skill-cat">
+            <h3>Data &amp; Analytics</h3>
+            <ul id="skillsData"></ul>
+          </div>
+          <div class="skill-cat">
+            <h3>Development</h3>
+            <ul id="skillsDev"></ul>
+          </div>
+          <div class="skill-cat">
+            <h3>Business Tools</h3>
+            <ul id="skillsBiz"></ul>
+          </div>
+          <div class="skill-cat">
+            <h3>Languages</h3>
+            <ul id="skillsLang"></ul>
+          </div>
+        </div>
+        <div class="cert-row" style="align-items:center;">
+          <div class="cert-stub has-proof tilt-a" data-cert-img="assets/bloomberg-cert.png" data-cert-name="Bloomberg Finance Fundamentals — Lian Dunn"><div class="cname">Bloomberg Finance Fundamentals</div><div class="cmeta">Certificate · 2026</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Lian Dunn · 2026</footer>
+</div>
+
+<!-- ============ WORK PAGE ============ -->
+<div class="page" id="page-work">
+  <section>
+    <div class="section-inner">
+      <div class="work-overview" id="workOverview">
+      <h2 class="sec-title">My Work</h2>
+      <div class="work-intro-v2">
+        <div class="wi-copy">
+          <p>Internships, campus orgs, and my own brand. The three up top are the ones I'd show you first. Everything else is in the folders below.</p>
+        </div>
+      </div>
+
+      <!-- ---------- FEATURED CASE STUDIES ---------- -->
+      <div class="work-subhead">
+        <h3>Start Here</h3>
+      </div>
+      <div class="featured-grid" id="featuredGrid">
+
+        <div class="feat-card" data-open="w1">
+          <div class="feat-collage">
+            <div class="fc-tape"></div>
+            <img class="fc-main" src="assets/infosys-logo.jpg" alt="Infosys">
+          </div>
+          <h4>Infosys InStep</h4>
+          <div class="fc-cats">
+            <span>Video</span><span>Recruitment Marketing</span>
+          </div>
+          <div class="fc-cta">Open →</div>
+        </div>
+
+        <div class="feat-card" data-open="w2">
+          <div class="feat-collage is-photo">
+            <div class="fc-clip"><svg viewBox="0 0 34 56" fill="none"><path d="M8 6c0-3 3-5 6-5s6 2 6 5v34a9 9 0 0 1-18 0V16" stroke="#0F2A43" stroke-width="3"/></svg></div>
+            <img class="fc-main" src="assets/thrift-den-header.jpg" alt="The Thrift Den">
+            <img class="fc-detail" src="assets/thrift-post-05.jpg" alt="">
+          </div>
+          <h4>Thrift Den</h4>
+          <div class="fc-cats">
+            <span>Co-Founder</span><span>Social Media</span>
+          </div>
+          <div class="fc-cta">Open →</div>
+        </div>
+
+        <div class="feat-card" data-open="w3">
+          <div class="feat-collage is-photo">
+            <div class="fc-tape"></div>
+            <img class="fc-main" src="assets/pressed-petals-header.jpg" alt="Pressed Petals">
+            <img class="fc-detail" src="assets/petals-spring-02.jpg" alt="">
+          </div>
+          <h4>Pressed Petals</h4>
+          <div class="fc-cats">
+            <span>Founder</span><span>Brand Building</span>
+          </div>
+          <div class="fc-cta">Open →</div>
+        </div>
+
+      </div>
+
+      <!-- ---------- THE ARCHIVE ---------- -->
+      <div class="work-subhead archive-head">
+        <h3>Everything Else</h3>
+        <span class="work-section-note">Click any folder to open →</span>
+      </div>
+
+      <div class="archive-groups">
+
+      <div class="archive-group">
+        <div class="archive-group-top"><span class="agt-label">Internships</span><span class="agt-count">03 files</span></div>
+        <div class="folder-row folders-md" id="workRack1">
+          <div class="folder-wrap">
+            <div class="wt-photo-peek peek-left"><img src="assets/infosys-logo.jpg" alt="" style="object-fit:contain;background:var(--white);"></div>
+            <div class="work-tab" data-target="w1">
+              <div class="wt-inner">
+                <div class="wt-name">Infosys</div>
+                <div class="wt-role">Marketing + Content Internship</div>
+                <div class="wt-count">Open file <span class="wtc-arrow">↗</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="folder-wrap">
+            <div class="wt-photo-peek"><img src="assets/sustainable-swaps-header.jpg" alt=""></div>
+            <div class="work-tab" data-target="w4">
+              <div class="wt-inner">
+                <div class="wt-name">Sustainable Swaps</div>
+                <div class="wt-role">Social Media Video Editor Internship</div>
+                <div class="wt-count">4 pieces inside <span class="wtc-arrow">↗</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="work-tab folder-plain" data-target="w9">
+            <div class="wt-inner">
+              <div class="wt-name">Patricia Rattray Real Estate</div>
+              <div class="wt-role">Marketing &amp; Admin Intern</div>
+              <div class="wt-count">2 pieces inside <span class="wtc-arrow">↗</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="archive-group">
+        <div class="archive-group-top"><span class="agt-label">UConn</span><span class="agt-count">05 files</span></div>
+        <div class="folder-row folders-sm" id="workRack2">
+          <div class="work-tab folder-plain" data-target="w2">
+            <div class="wt-inner">
+              <div class="wt-name">Thrift Den</div>
+              <div class="wt-role">Co-Founder &amp; Marketing Lead</div>
+              <div class="wt-count">14 pieces inside <span class="wtc-arrow">↗</span></div>
+            </div>
+          </div>
+          <div class="work-tab folder-plain" data-target="w6">
+            <div class="wt-inner">
+              <span class="wt-clip" aria-hidden="true" style="top:-14px;right:14px;"><svg viewBox="0 0 34 56" fill="none"><path d="M8 6c0-3 3-5 6-5s6 2 6 5v34a9 9 0 0 1-18 0V16" stroke="#0F2A43" stroke-width="3"/></svg></span>
+              <div class="wt-name">DEIJ — BCLC</div>
+              <div class="wt-role">DEIJ Co-Chair</div>
+              <div class="wt-count">8 pieces inside <span class="wtc-arrow">↗</span></div>
+            </div>
+          </div>
+          <div class="folder-wrap">
+            <div class="wt-photo-peek"><img src="assets/gaming-club-header.jpg" alt=""></div>
+            <div class="work-tab" data-target="w7">
+              <div class="wt-inner">
+                <div class="wt-name">Gaming Club</div>
+                <div class="wt-role">Graphic Designer + Marketing Chair</div>
+                <div class="wt-count">3 pieces inside <span class="wtc-arrow">↗</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="work-tab folder-plain" data-target="w8">
+            <div class="wt-inner">
+              <div class="wt-name">Her Campus</div>
+              <div class="wt-role">Chapter Writer</div>
+              <div class="wt-count">4 pieces inside <span class="wtc-arrow">↗</span></div>
+            </div>
+          </div>
+          <div class="work-tab folder-plain" data-target="w5">
+            <div class="wt-inner">
+              <div class="wt-name">UX/UI Work</div>
+              <div class="wt-role">UConn Coursework</div>
+              <div class="wt-count">6 pieces inside <span class="wtc-arrow">↗</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="archive-group">
+        <div class="archive-group-top"><span class="agt-label">My Own Projects</span><span class="agt-count">01 file</span></div>
+        <div class="folder-row folders-md" id="workRack3">
+          <div class="folder-wrap">
+            <div class="wt-photo-peek peek-left"><img src="assets/petals-spring-02.jpg" alt=""></div>
+            <div class="work-tab" data-target="w3">
+              <div class="wt-inner">
+                <div class="wt-name">Pressed Petals</div>
+                <div class="wt-role">Founder &amp; Creative Director</div>
+                <div class="wt-count">27 pieces inside <span class="wtc-arrow">↗</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      </div>
+
+      </div><!-- /.work-overview -->
+
+      <!-- ---------- CASE STUDY TOOLBAR (back button + sticky section nav) ---------- -->
+      <div class="case-toolbar" id="caseToolbar">
+        <button class="back-to-work-btn" id="backToWorkBtn" type="button">
+          <span class="btw-arrow" aria-hidden="true">←</span> Back to My Work
+        </button>
+        <nav class="case-subnav" id="caseSubnav" aria-label="Case study sections"></nav>
+      </div>
+
+      <div class="work-cards">
+
+        <div class="work-card active" id="w1" data-link="" data-img="" data-embed="false" style="position:relative;">
+          
+          <div class="work-thumb logo-thumb washi-top" id="infosysHeaderThumb">
+            <img class="thumb-img logo-fit" src="assets/infosys-logo.jpg" alt="Infosys">
+            <div class="goverlay thumb-overlay">View full size ↗</div>
+          </div>
+          <div class="work-body">
+            <div class="wnum">Internship</div>
+            <h3>Infosys</h3>
+            <div class="wrole">Marketing &amp; Analytics Intern — Infosys InStep Program</div>
+            <p>I work with Infosys's corporate marketing team on InStep, the company's internship program, out of the Hartford hub. My job is making the content that gets the next class of interns to apply: short-form social videos, longer promo videos, presentation decks, and other digital assets for the North America program.</p>
+            <p>It started as a summer internship. They extended me through November 2026 to keep working on ongoing campaigns.</p>
+            <div class="wtags"><span>Video Production</span><span>Short-form Social</span><span>Recruitment Marketing</span><span>Presentation Design</span></div>
+            <div class="view-link-slot"></div>
+          </div>
+        </div>
+
+        <div class="work-card" id="w2" data-link="https://sustainability.uconn.edu/thrift-den/" data-img="assets/thrift-den-header.jpg" data-embed="false">
+          <div class="work-thumb has-embed taped-photo">
+            <img class="thumb-img" src="assets/thrift-den-header.jpg" alt="The Thrift Den">
+          </div>
+          <div class="work-body">
+            <div class="wnum">UConn</div>
+            <h3>The Thrift Den</h3>
+            <div class="wrole">Co-Founder &amp; Marketing Lead — UConn's first free thrift store</div>
+            <p>I co-founded the Thrift Den, UConn's first free thrift store, and I run its marketing. Everything in the store is free for students, so the whole job is getting people to know we exist and come in.</p>
+            <p>I plan and film our short-form videos, keep the posting calendar, and check what's performing before planning the next batch. Our Instagram is at about 1,900 followers, all organic, and the store has been covered by The Daily Campus, The Chronicle, and Her Campus. I also help run the store day to day.</p>
+            <div class="wtags"><span>Social Media</span><span>Short-form Video</span><span>Content Calendar</span><span>Store Operations</span></div>
+            <div class="view-link-slot"></div>
+          </div>
+          <div class="work-gallery">
+            <div class="campaign-block">
+              <div class="gallery-head">
+                <h4>Content — The Thrift Den</h4>
+                <span>10 posts · click any tile to view on Instagram</span>
+              </div>
+              <div class="gallery-grid" id="thriftGalleryGrid"></div>
+            </div>
+            <div class="campaign-block">
+              <div class="gallery-head">
+                <h4>Where Thrift Den Has Been Featured</h4>
+                <span>4 articles · click to read</span>
+              </div>
+              <div class="article-grid" id="thriftPressGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card" id="w3" data-link="" data-img="" data-embed="false" style="position:relative;">
+          <div class="margin-note small" style="top:-24px;left:8px;transform:rotate(3deg);z-index:6;">One of my favorites :)</div>
+          <div class="work-thumb has-embed taped-photo" id="petalsHeaderThumb">
+            <img class="thumb-img" src="assets/pressed-petals-header.jpg" alt="Pressed Petals">
+            <div class="goverlay thumb-overlay">View full size ↗</div>
+          </div>
+          <div class="work-body">
+            <div class="wnum">My own brand</div>
+            <h3>Pressed Petals</h3>
+            <div class="wrole">Founder &amp; Creative Director — personal press-on nail brand</div>
+            <p>Pressed Petals is my press-on nail brand. I run all of it: product photos, social content, and two campaigns a year (spring and winter) built around each new collection.</p>
+            <p>It's all organic, no paid ads. Instagram is at 100+ followers, but Pinterest turned out to be the bigger channel, with 110,000+ impressions, because people search there for nail ideas.</p>
+            <div class="wtags"><span>Brand Building</span><span>Product Photography</span><span>Campaigns</span><span>Organic Growth</span></div>
+            <div class="wtags-label">Platforms &amp; Tools</div>
+            <div class="wtags"><span>Instagram</span><span>Pinterest</span><span>Canva</span><span>CapCut</span></div>
+            <div class="view-link-slot"></div>
+          </div>
+          <div class="work-gallery">
+            <div class="campaign-block">
+              <div class="gallery-head">
+                <h4>Campaign 01 — Spring Campaign 2025: Bloom with Pressed Petals</h4>
+                <span>10 photos · click to view full size</span>
+              </div>
+              <div class="gallery-grid" id="petalsCampaign1Grid"></div>
+            </div>
+            <div class="campaign-block">
+              <div class="gallery-head">
+                <h4>Campaign 02 — Winter Campaign 2025: Fall in Love With Pressed Petals</h4>
+                <span>10 photos · click to view full size</span>
+              </div>
+              <div class="gallery-grid" id="petalsCampaign2Grid"></div>
+            </div>
+            <div class="campaign-block">
+              <div class="gallery-head">
+                <h4>Additional Content</h4>
+                <span>7 posts · click any tile to view on Instagram</span>
+              </div>
+              <div class="gallery-grid" id="petalsOtherGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card" id="w4" data-link="" data-img="" data-embed="false">
+          <div class="work-thumb has-embed" id="swapsHeaderThumb">
+            <img class="thumb-img" src="assets/sustainable-swaps-header.jpg" alt="Sustainable Swaps">
+            <div class="goverlay thumb-overlay">View full size ↗</div>
+          </div>
+          <div class="work-body">
+            <div class="wnum">Internship</div>
+            <h3>Sustainable Swaps</h3>
+            <div class="wrole">Social Media Video Editor Intern</div>
+            <p>I edited a new short-form video every week for Sustainable Swaps' social accounts, putting together B-roll, trending audio, motion graphics, and their brand visuals.</p>
+            <p>I also kept an eye on which videos were getting reach and which trends were picking up, and fed that into the next week's edits. For one project I went to Boston to film on location.</p>
+            <div class="wtags"><span>Video Editing</span><span>Short-form Video</span><span>Motion Graphics</span><span>Trend Research</span></div>
+            <div class="view-link-slot"></div>
+          </div>
+          <div class="work-gallery">
+            <div class="campaign-block">
+              <div class="gallery-head">
+                <h4>Content — Sustainable Swaps</h4>
+                <span>4 posts · click any tile to view on Instagram</span>
+              </div>
+              <div class="gallery-grid" id="swapsGalleryGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card" id="w5" data-link="" data-img="" data-embed="false">
+          <div class="work-thumb has-embed" id="uxuiHeaderThumb">
+            <img class="thumb-img" src="assets/uxui-header.jpg" alt="UX/UI Work">
+            <div class="goverlay thumb-overlay">View full size ↗</div>
+          </div>
+          <div class="work-body">
+            <div class="wnum">UConn coursework</div>
+            <h3>UX/UI Work</h3>
+            <div class="wrole">UX/UI Design Coursework — University of Connecticut</div>
+            <p>Figma work from my UX/UI design classes at UConn, from early wireframes to clickable prototypes that went through usability testing. You can click through the prototypes right here or open them in Figma.</p>
+            <div class="wtags"><span>Figma</span><span>Wireframing</span><span>Prototyping</span><span>Usability Testing</span></div>
+            <div class="view-link-slot"></div>
+          </div>
+          <div class="work-gallery">
+            <div class="campaign-block">
+              <div class="gallery-head">
+                <h4>Prototypes &amp; Designs</h4>
+                <span>6 files · click through the embed or open in Figma</span>
+              </div>
+              <div class="figma-embed-grid" id="figmaEmbedGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card" id="w6" data-link="" data-img="" data-embed="false">
+          <div class="work-thumb has-embed paperclip-photo" id="deijHeaderThumb">
+            <img class="thumb-img" src="assets/deij-header.jpg" alt="DEIJ Work — Business Connections Learning Community">
+            <div class="goverlay thumb-overlay">View full size ↗</div>
+          </div>
+          <div class="work-body">
+            <div class="wnum">UConn</div>
+            <h3>DEIJ Work — Business Connections Learning Community</h3>
+            <div class="wrole">Diversity, Equity, Inclusion, &amp; Justice Co-Chair</div>
+            <p>As DEIJ Co-Chair for UConn's Business Connections Learning Community, I planned events with other student orgs and university departments, then made the posts and posters to get people to show up.</p>
+            <div class="wtags"><span>Event Marketing</span><span>Social Media</span><span>Poster Design</span><span>Partnerships</span></div>
+            <div class="view-link-slot"></div>
+          </div>
+          <div class="work-gallery">
+            <div class="campaign-block">
+              <div class="gallery-head">
+                <h4>Content — DEIJ Work</h4>
+                <span>6 posts · click any tile to view on Instagram</span>
+              </div>
+              <div class="gallery-grid" id="deijGalleryGrid"></div>
+            </div>
+            <div class="campaign-block">
+              <div class="gallery-head">
+                <h4>Additional Designs</h4>
+                <span>2 posters · click to view full size</span>
+              </div>
+              <div class="gallery-grid" id="deijPostersGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card" id="w7" data-link="" data-img="" data-embed="false">
+          <div class="work-thumb has-embed scrap-photo" id="gamingHeaderThumb">
+            <img class="thumb-img" src="assets/gaming-club-header.jpg" alt="Gaming Club">
+            <div class="goverlay thumb-overlay">View full size ↗</div>
+          </div>
+          <div class="work-body">
+            <div class="wnum">UConn</div>
+            <h3>Gaming Club</h3>
+            <div class="wrole">Graphic Designer &amp; Marketing Chair — UConn Gaming Club</div>
+            <p>I made the event graphics for UConn Gaming Club and worked with the exec board on what to promote each week. I also reworked how the club looks online, with one color palette and post style so people recognize a Gaming Club post before they read it.</p>
+            <div class="wtags"><span>Visual Identity</span><span>Graphic Design</span><span>Social Media</span></div>
+            <div class="view-link-slot"></div>
+          </div>
+          <div class="work-gallery">
+            <div class="campaign-block">
+              <div class="gallery-head">
+                <h4>Content — Gaming Club</h4>
+                <span>3 posts · click any tile to view on Instagram</span>
+              </div>
+              <div class="gallery-grid" id="gamingGalleryGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card" id="w8" data-link="" data-img="" data-embed="false">
+          <div class="work-thumb has-embed" id="hcHeaderThumb">
+            <img class="thumb-img" src="assets/hercampus-header.jpg" alt="Her Campus">
+            <div class="goverlay thumb-overlay">View full size ↗</div>
+          </div>
+          <div class="work-body">
+            <div class="wnum">UConn</div>
+            <h3>Her Campus</h3>
+            <div class="wrole">Chapter Writer — Her Campus at UConn</div>
+            <p>I write for Her Campus at UConn, mostly about life, style, and Connecticut finds, including my five favorite places to thrift in the state.</p>
+            <div class="wtags"><span>Feature Writing</span><span>Copywriting</span><span>Lifestyle</span></div>
+            <div class="view-link-slot"></div>
+          </div>
+          <div class="work-gallery">
+            <div class="campaign-block">
+              <div class="gallery-head">
+                <h4>Published Articles</h4>
+                <span>4 articles · click to read on Her Campus</span>
+              </div>
+              <div class="article-grid" id="hcArticleGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card" id="w9" data-link="" data-img="" data-embed="false">
+          <div class="work-thumb has-embed" id="prreHeaderThumb">
+            <img class="thumb-img" src="assets/prre-header.jpg" alt="Patricia Rattray Real Estate">
+            <div class="goverlay thumb-overlay">View full size ↗</div>
+          </div>
+          <div class="work-body">
+            <div class="wnum">Internship</div>
+            <h3>Patricia Rattray Real Estate</h3>
+            <div class="wrole">Marketing &amp; Administrative Intern — SEO + content</div>
+            <p>I write SEO blog posts and newsletters for a Connecticut real estate agent, build marketing templates the team can reuse, and pull market and listing data from SmartMLS for residential and commercial clients.</p>
+            <div class="wtags"><span>SEO</span><span>Blog Writing</span><span>Email Newsletters</span><span>Market Research</span></div>
+            <div class="wtags-label">Platforms &amp; Software</div>
+            <div class="wtags"><span>SmartMLS</span><span>Sotheby's International Realty Marketing Suite</span><span>NRC Platform</span><span>Microsoft Excel</span><span>Microsoft Office Suite</span><span>Google Workspace</span><span>Canva</span></div>
+            <div class="view-link-slot"></div>
+          </div>
+          <div class="work-gallery">
+            <div class="campaign-block">
+              <div class="gallery-head">
+                <h4>Published Articles</h4>
+                <span>2 articles · click to read</span>
+              </div>
+              <div class="article-grid" id="prreArticleGrid"></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.work-cards -->
+
+      <!-- ---------- CASE STUDY PREV/NEXT FOOTER NAV ---------- -->
+      <div class="case-footer-nav" id="caseFooterNav">
+        <button class="cfn-side cfn-prev" id="cfnPrev" type="button">
+          <span class="cfn-arrow" aria-hidden="true">←</span>
+          <span class="cfn-text"><span class="cfn-label">Previous File</span><span class="cfn-name" id="cfnPrevName"></span></span>
+        </button>
+        <button class="cfn-archive" id="cfnArchive" type="button">Back to the Archive</button>
+        <button class="cfn-side cfn-next" id="cfnNext" type="button">
+          <span class="cfn-text"><span class="cfn-label">Next File</span><span class="cfn-name" id="cfnNextName"></span></span>
+          <span class="cfn-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+  <footer>Lian Dunn · 2026</footer>
+</div>
+<!-- ============ CONTACT PAGE ============ -->
+<div class="page" id="page-contact">
+  <section>
+    <div class="section-inner">
+      <h2 class="sec-title">Say Hi</h2>
+      <div class="contact-wrap">
+        <div class="stamp-card">
+          <h3>Where to Find Me</h3>
+          <div class="contact-line"><span>Email</span><a href="mailto:LianDunn23@gmail.com">LianDunn23@gmail.com</a></div>
+          <div class="contact-line"><span>LinkedIn</span><a href="https://www.linkedin.com/in/lian-dunn/" target="_blank" rel="noopener">/in/lian-dunn</a></div>
+          <div class="contact-line"><span>Location</span><span>Storrs, CT</span></div>
+        </div>
+        <div>
+          <div class="quick-connect">
+            <a class="qc-btn" href="mailto:LianDunn23@gmail.com">
+              <span><span class="qc-label">Email</span><span class="qc-value">Email Me</span></span>
+              <span class="qc-arrow">↗</span>
+            </a>
+            <a class="qc-btn" href="https://www.linkedin.com/in/lian-dunn/" target="_blank" rel="noopener">
+              <span><span class="qc-label">LinkedIn</span><span class="qc-value">Connect With Me</span></span>
+              <span class="qc-arrow">↗</span>
+            </a>
+            <a class="qc-btn" href="assets/Lian-Dunn-Resume.pdf" download="Lian-Dunn-Resume.pdf">
+              <span><span class="qc-label">Resume</span><span class="qc-value">Download PDF</span></span>
+              <span class="qc-arrow">↓</span>
+            </a>
+          </div>
+          <div class="status-ticket">
+            <div class="st-label">Currently</div>
+            <div class="st-value">Looking for Full-Time Marketing Roles</div>
+            <div class="st-sub">Brand, content, and social · based in Storrs, CT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>Lian Dunn · 2026</footer>
+</div>
+
+<!-- certificate preview modal -->
+<div class="cert-modal" id="certModal">
+  <div class="cert-modal-inner">
+    <button class="cert-modal-close" id="certModalClose" aria-label="Close">×</button>
+    <img id="certModalImg" src="" alt="Certificate preview">
+    <div class="cert-modal-cap" id="certModalCap"></div>
+  </div>
+</div>
+
+<!-- photo lightbox (used by campaign galleries) -->
+<div class="cert-modal" id="photoModal">
+  <div class="cert-modal-inner">
+    <button class="cert-modal-close" id="photoModalClose" aria-label="Close">×</button>
+    <img id="photoModalImg" src="" alt="Photo preview">
+    <div class="cert-modal-cap" id="photoModalCap"></div>
+  </div>
+</div>
+
+<!-- back to top -->
+<button class="back-to-top" id="backToTopBtn" aria-label="Back to top">
+  <span class="bt-arrow"></span>
+</button>
+
+<script>
+// ---------- nav open/close ----------
+const overlay = document.getElementById('navOverlay');
+document.getElementById('burgerBtn').addEventListener('click', ()=> overlay.classList.add('open'));
+document.getElementById('closeNav').addEventListener('click', ()=> overlay.classList.remove('open'));
+overlay.addEventListener('click', (e)=>{ if(e.target === overlay) overlay.classList.remove('open'); });
+
+// ---------- home button ----------
+document.getElementById('homeBtn').addEventListener('click', ()=>{
+  resetWorkToOverview({skipScroll:true});
+  showPage('home');
+  overlay.classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+// ---------- quick-nav: work + contact ----------
+document.getElementById('workBtn').addEventListener('click', ()=>{
+  resetWorkToOverview({skipScroll:true});
+  showPage('work');
+  overlay.classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+  history.pushState({}, '', '#work');
+});
+document.getElementById('contactBtn').addEventListener('click', ()=>{
+  resetWorkToOverview({skipScroll:true});
+  showPage('contact');
+  overlay.classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+// ---------- folder tab navigation ----------
+document.querySelectorAll('.folder-tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    const pageId = tab.getAttribute('data-page');
+    if(pageId === 'work') resetWorkToOverview({skipScroll:true});
+    showPage(pageId);
+    overlay.classList.remove('open');
+    const scrollTarget = tab.getAttribute('data-scroll');
+    if(scrollTarget){
+      setTimeout(()=>{
+        document.getElementById(scrollTarget).scrollIntoView({behavior:'smooth'});
+      },60);
+    } else {
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+  });
+});
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  updateBackToTopVisibility();
+}
+
+// ---------- back to top ----------
+const backToTopBtn = document.getElementById('backToTopBtn');
+function updateBackToTopVisibility(){
+  const activePage = document.querySelector('.page.active');
+  const onHomeOrWork = activePage && (activePage.id === 'page-home' || activePage.id === 'page-work');
+  const scrolledDown = window.scrollY > 500;
+  backToTopBtn.classList.toggle('visible', Boolean(onHomeOrWork && scrolledDown));
+}
+window.addEventListener('scroll', updateBackToTopVisibility);
+backToTopBtn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+updateBackToTopVisibility();
+
+// ---------- case study view switching (dedicated views, not scroll-to) ----------
+const PROJECT_ORDER = ['w1','w2','w3','w4','w5','w6','w7','w8','w9'];
+let workScrollPosition = 0;
+function prefersReducedMotion(){
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+function getCardTitle(id){
+  const h3 = document.querySelector('#'+id+' .work-body h3');
+  return h3 ? h3.textContent : '';
+}
+
+function buildCaseSubnav(id){
+  const nav = document.getElementById('caseSubnav');
+  if(!nav) return;
+  const sections = [
+    {label:'Overview', el: document.getElementById(id+'-overview')},
+    {label:'Process', el: document.getElementById(id+'-process')},
+    {label:'Work', el: document.getElementById(id+'-work')},
+    {label:'Results', el: document.getElementById(id+'-impact')}
+  ].filter(s=>s.el);
+  nav.innerHTML = sections.map(s=>'<a href="#'+s.el.id+'">'+s.label+'</a>').join('') +
+    '<a href="#" data-top="1">↑ Top</a>';
+}
+// delegated click handling survives the innerHTML rebuild above
+const caseSubnavEl = document.getElementById('caseSubnav');
+if(caseSubnavEl){
+  caseSubnavEl.addEventListener('click', (e)=>{
+    const a = e.target.closest('a');
+    if(!a) return;
+    e.preventDefault();
+    const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
+    if(a.dataset.top){
+      window.scrollTo({top:0, behavior});
+      return;
+    }
+    const target = document.getElementById(a.getAttribute('href').slice(1));
+    if(target) target.scrollIntoView({behavior, block:'start'});
+  });
+}
+
+function updateFooterNav(id){
+  const idx = PROJECT_ORDER.indexOf(id);
+  const prevId = idx > 0 ? PROJECT_ORDER[idx-1] : null;
+  const nextId = idx < PROJECT_ORDER.length-1 ? PROJECT_ORDER[idx+1] : null;
+  const prevBtn = document.getElementById('cfnPrev');
+  const nextBtn = document.getElementById('cfnNext');
+  if(prevBtn){
+    if(prevId){ prevBtn.hidden = false; prevBtn.dataset.target = prevId; document.getElementById('cfnPrevName').textContent = getCardTitle(prevId); }
+    else { prevBtn.hidden = true; }
+  }
+  if(nextBtn){
+    if(nextId){ nextBtn.hidden = false; nextBtn.dataset.target = nextId; document.getElementById('cfnNextName').textContent = getCardTitle(nextId); }
+    else { nextBtn.hidden = true; }
+  }
+}
+
+function resetWorkToOverview(opts){
+  opts = opts || {};
+  const pageWork = document.getElementById('page-work');
+  const cardsWrap = document.querySelector('.work-cards');
+  if(pageWork) pageWork.classList.remove('case-open');
+  if(cardsWrap) cardsWrap.classList.remove('open');
+  document.querySelectorAll('.work-tab').forEach(t=>t.classList.remove('active'));
+}
+
+// opts.saveScroll: save current scrollY as the "return to" position (true when entering from the overview)
+// opts.skipScroll: don't jump to top (never used on entry — new case studies always open at top)
+// opts.skipHash: don't push a new history entry (used when syncing from popstate / initial load)
+function openCaseStudy(id, opts){
+  opts = opts || {};
+  const card = document.getElementById(id);
+  const pageWork = document.getElementById('page-work');
+  const cardsWrap = document.querySelector('.work-cards');
+  if(!card || !pageWork || !cardsWrap) return;
+
+  if(opts.saveScroll){ workScrollPosition = window.scrollY; }
+
+  document.querySelectorAll('.work-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.work-card').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.work-tab[data-target="'+id+'"]').forEach(t=>t.classList.add('active'));
+  card.classList.add('active');
+
+  pageWork.classList.add('case-open');
+  cardsWrap.classList.add('open');
+
+  buildCaseSubnav(id);
+  updateFooterNav(id);
+
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  if(!opts.skipScroll){
+    requestAnimationFrame(()=> window.scrollTo({top:0, left:0, behavior:'instant'}));
+  } // a newly opened case study always begins at the top — instant, not animated,
+    // since html{scroll-behavior:smooth} would otherwise animate this and it
+    // would still be mid-flight when the person starts reading
+  if(!opts.skipHash){ history.pushState({work:id}, '', '#work/'+id); }
+  updateBackToTopVisibility();
+}
+
+function closeCaseStudy(opts){
+  opts = opts || {};
+  resetWorkToOverview();
+  if(!opts.skipHash){ history.pushState({}, '', '#work'); }
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  if(!opts.skipScrollRestore){
+    const y = workScrollPosition;
+    requestAnimationFrame(()=> window.scrollTo({top:y, left:0, behavior:'instant'}));
+  }
+  updateBackToTopVisibility();
+}
+
+// ---------- entry points: archive folders + featured case study cards ----------
+document.querySelectorAll('.work-tab[data-target]').forEach(tab=>{
+  tab.setAttribute('tabindex', '0');
+  tab.setAttribute('role', 'button');
+  tab.addEventListener('click', ()=> openCaseStudy(tab.getAttribute('data-target'), {saveScroll:true}));
+  tab.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      openCaseStudy(tab.getAttribute('data-target'), {saveScroll:true});
+    }
+  });
+});
+document.querySelectorAll('.feat-card[data-open]').forEach(card=>{
+  card.setAttribute('tabindex', '0');
+  card.setAttribute('role', 'button');
+  card.addEventListener('click', ()=> openCaseStudy(card.getAttribute('data-open'), {saveScroll:true}));
+  card.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      openCaseStudy(card.getAttribute('data-open'), {saveScroll:true});
+    }
+  });
+});
+
+// ---------- back to my work / prev / next / back to archive ----------
+const backToWorkBtn = document.getElementById('backToWorkBtn');
+if(backToWorkBtn) backToWorkBtn.addEventListener('click', ()=> closeCaseStudy());
+const cfnArchiveBtn = document.getElementById('cfnArchive');
+if(cfnArchiveBtn) cfnArchiveBtn.addEventListener('click', ()=> closeCaseStudy());
+const cfnPrevBtn = document.getElementById('cfnPrev');
+if(cfnPrevBtn) cfnPrevBtn.addEventListener('click', function(){
+  const t = this.dataset.target;
+  if(t) openCaseStudy(t, {saveScroll:false});
+});
+const cfnNextBtn = document.getElementById('cfnNext');
+if(cfnNextBtn) cfnNextBtn.addEventListener('click', function(){
+  const t = this.dataset.target;
+  if(t) openCaseStudy(t, {saveScroll:false});
+});
+
+// ---------- lightweight hash routing (#work/w1) so back/forward/refresh behave sensibly ----------
+function syncFromHash(){
+  const match = location.hash.match(/^#work\/(w[1-9])$/);
+  if(match && document.getElementById(match[1])){
+    showPage('work');
+    openCaseStudy(match[1], {saveScroll:false, skipHash:true});
+  } else if(location.hash === '#work' || location.hash === '' || location.hash === '#'){
+    const pageWork = document.getElementById('page-work');
+    if(pageWork && pageWork.classList.contains('case-open')){
+      closeCaseStudy({skipHash:true});
+    }
+  }
+}
+window.addEventListener('popstate', syncFromHash);
+syncFromHash(); // handle a direct/deep link on first load
+
+// ---------- performance: lazy-load below-the-fold case study imagery ----------
+document.querySelectorAll('.work-card img').forEach(img=>{
+  if(!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+});
+
+// ---------- hide broken images ----------
+document.addEventListener('error', function(e){
+  const t = e.target;
+  if(t && t.tagName === 'IMG' && !t.closest('.skill-icon')){
+    t.style.display = 'none';
+  }
+}, true);
+
+// ---------- content galleries: Pressed Petals (2 campaigns + additional content) ----------
+// Spring Campaign 2025: Bloom with Pressed Petals — real shoot photos, opens full-size on click
+const petalsCampaign1 = [
+  { img: "assets/petals-spring-01.jpg" },
+  { img: "assets/petals-spring-02.jpg" },
+  { img: "assets/petals-spring-03.jpg" },
+  { img: "assets/petals-spring-04.jpg" },
+  { img: "assets/petals-spring-05.jpg" },
+  { img: "assets/petals-spring-06.jpg" },
+  { img: "assets/petals-spring-07.jpg" },
+  { img: "assets/petals-spring-08.jpg" },
+  { img: "assets/petals-spring-09.jpg" },
+  { img: "assets/petals-spring-10.jpg" }
+];
+// Winter Campaign 2025: Fall in Love With Pressed Petals — real shoot photos, opens full-size on click
+const petalsCampaign2 = [
+  { img: "assets/petals-winter-01.jpg" },
+  { img: "assets/petals-winter-02.jpg" },
+  { img: "assets/petals-winter-03.jpg" },
+  { img: "assets/petals-winter-04.jpg" },
+  { img: "assets/petals-winter-05.jpg" },
+  { img: "assets/petals-winter-06.jpg" },
+  { img: "assets/petals-winter-07.jpg" },
+  { img: "assets/petals-winter-08.jpg" },
+  { img: "assets/petals-winter-09.jpg" },
+  { img: "assets/petals-winter-10.jpg" }
+];
+const petalsOtherContent = [
+  { link: "https://www.instagram.com/p/DJiyEuuOYq0/", img: "assets/petals-other-01.jpg" },
+  { link: "https://www.instagram.com/p/DJWSu44OfTg/", img: "assets/petals-other-02.jpg" },
+  { link: "https://www.instagram.com/p/DOeA81gDvqE/?img_index=1", img: "assets/petals-other-03.jpg" },
+  { link: "https://www.instagram.com/p/DTa9a-HjiZ0/?img_index=1", img: "assets/petals-other-04.jpg" },
+  { link: "https://www.instagram.com/p/DJNndbXusjA/?img_index=1", img: "assets/petals-other-05.jpg" },
+  { link: "https://www.instagram.com/p/DOTqBl7DqKm/?img_index=1", img: "assets/petals-other-06.jpg" },
+  { link: "https://www.instagram.com/p/DKQ7b3MtplS/?img_index=1", img: "assets/petals-other-07.jpg" }
+];
+// mode: "link" (default) opens post.link in a new tab; "lightbox" opens post.img full-size in the modal
+function renderGallery(gridId, posts, labelPrefix, mode){
+  mode = mode || 'link';
+  const grid = document.getElementById(gridId);
+  if(!grid) return;
+  if(posts.length === 0){
+    grid.style.display = 'none';
+    return;
+  }
+  posts.forEach((post, i)=>{
+    const label = labelPrefix+' '+(i+1);
+    if(mode === 'lightbox'){
+      const btn = document.createElement('button');
+      btn.className = 'gallery-tile gallery-tile-btn';
+      btn.type = 'button';
+      if(post.img){
+        btn.innerHTML = '<img src="'+post.img+'" alt="'+label+'"><div class="goverlay">View full size ↗</div>';
+        btn.addEventListener('click', ()=> openPhotoModal(post.img, label));
+      } else {
+        btn.innerHTML = '<div class="gplaceholder"><span class="gnum">'+String(i+1).padStart(2,'0')+'</span>Add photo</div>';
+      }
+      grid.appendChild(btn);
+    } else {
+      const a = document.createElement('a');
+      a.className = 'gallery-tile';
+      a.href = post.link;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      if(post.img){
+        a.innerHTML = '<img src="'+post.img+'" alt="'+label+'"><div class="goverlay">View on Instagram ↗</div>';
+      } else {
+        a.innerHTML = '<div class="gplaceholder"><span class="gnum">'+String(i+1).padStart(2,'0')+'</span>Add thumbnail</div><div class="goverlay">View on Instagram ↗</div>';
+      }
+      grid.appendChild(a);
+    }
+  });
+}
+renderGallery('petalsCampaign1Grid', petalsCampaign1, 'Campaign 01 photo', 'lightbox');
+renderGallery('petalsCampaign2Grid', petalsCampaign2, 'Winter Campaign photo', 'lightbox');
+renderGallery('petalsOtherGrid', petalsOtherContent, 'Pressed Petals content');
+
+const thriftDenPosts = [
+  { link: "https://www.instagram.com/p/DFbzp65xrvy/", img: "assets/thrift-post-01.jpg" },
+  { link: "https://www.instagram.com/p/DGMiNP4xnq5/", img: "assets/thrift-post-02.jpg" },
+  { link: "https://www.instagram.com/p/DGY-lViRFds/", img: "assets/thrift-post-03.jpg" },
+  { link: "https://www.instagram.com/p/DG0-bCQxKkt/?img_index=1", img: "assets/thrift-post-04.jpg" },
+  { link: "https://www.instagram.com/p/DHGq6NQxxU8/", img: "assets/thrift-post-05.jpg" },
+  { link: "https://www.instagram.com/p/DHrbc03R60s/", img: "assets/thrift-post-06.jpg" },
+  { link: "https://www.instagram.com/p/DObeuE9kWau/", img: "assets/thrift-post-07.jpg" },
+  { link: "https://www.instagram.com/p/DPJw-OYEY22/", img: "assets/thrift-post-08.jpg" },
+  { link: "https://www.instagram.com/p/DQAABKAEQac/", img: "assets/thrift-post-09.jpg" },
+  { link: "https://www.instagram.com/p/DUqzo5pkb0c/", img: "assets/thrift-post-10.jpg" }
+];
+const thriftGrid = document.getElementById('thriftGalleryGrid');
+if(thriftGrid){
+  renderGallery('thriftGalleryGrid', thriftDenPosts, 'Thrift Den post');
+}
+
+// ---------- content gallery: Sustainable Swaps ----------
+const swapsPosts = [
+  { link: "https://www.instagram.com/p/DKsTXm8PdQr/", img: "assets/swaps-post-01.jpg" },
+  { link: "https://www.instagram.com/p/DLvOSCGveAw/", img: "assets/swaps-post-02.jpg" },
+  { link: "https://www.instagram.com/p/DL-nLtPPF60/", img: "assets/swaps-post-03.jpg" },
+  { link: "https://www.instagram.com/p/DMlPXc5vbP3/", img: "assets/swaps-post-04.jpg" }
+];
+const swapsGrid = document.getElementById('swapsGalleryGrid');
+if(swapsGrid){
+  renderGallery('swapsGalleryGrid', swapsPosts, 'Sustainable Swaps post');
+}
+
+// ---------- content gallery: Gaming Club ----------
+const gamingPosts = [
+  { link: "https://www.instagram.com/p/DOy60iTkjK4/?img_index=1", img: "assets/gaming-post-01.jpg" },
+  { link: "https://www.instagram.com/p/DPXFBVsEhnd/?img_index=1", img: "assets/gaming-post-02.jpg" },
+  { link: "https://www.instagram.com/p/DPPTFS3EuQX/", img: "assets/gaming-post-03.jpg" }
+];
+const gamingGrid = document.getElementById('gamingGalleryGrid');
+if(gamingGrid){
+  renderGallery('gamingGalleryGrid', gamingPosts, 'Gaming Club post');
+}
+
+// ---------- content gallery: DEIJ Work ----------
+const deijPosts = [
+  { link: "https://www.instagram.com/p/DFtMNtBxIf1/", img: "assets/deij-post-01.jpg" },
+  { link: "https://www.instagram.com/p/DCHth-Oxpyy/?img_index=1", img: "assets/deij-post-02.jpg" },
+  { link: "https://www.instagram.com/p/DCPw6qTzrpo/?img_index=2", img: "assets/deij-post-03.jpg" },
+  { link: "https://www.instagram.com/p/DFLrdEoxdjT/", img: "assets/deij-post-04.jpg" },
+  { link: "https://www.instagram.com/p/DBt5plBueqh/", img: "assets/deij-post-05.jpg" },
+  { link: "https://www.instagram.com/p/DGWjuqRvvIS/?img_index=4", img: "assets/deij-post-06.jpg" }
+];
+const deijGrid = document.getElementById('deijGalleryGrid');
+if(deijGrid){
+  renderGallery('deijGalleryGrid', deijPosts, 'DEIJ post');
+}
+// Additional designed posters — real images, open full-size in the lightbox
+const deijPosters = [
+  { img: "assets/deij-poster-01.jpg" },
+  { img: "assets/deij-poster-02.jpg" }
+];
+const deijPostersGrid = document.getElementById('deijPostersGrid');
+if(deijPostersGrid){
+  renderGallery('deijPostersGrid', deijPosters, 'DEIJ poster', 'lightbox');
+}
+
+// ---------- article gallery renderer (used by Her Campus + press features) ----------
+// ---------- Pressed Petals header photo ----------
+const petalsThumb = document.getElementById('petalsHeaderThumb');
+if(petalsThumb){
+  petalsThumb.addEventListener('click', ()=> openPhotoModal('assets/pressed-petals-header.jpg', 'Pressed Petals'));
+}
+
+// ---------- Infosys logo ----------
+const infosysThumb = document.getElementById('infosysHeaderThumb');
+if(infosysThumb){
+  infosysThumb.addEventListener('click', ()=> openPhotoModal('assets/infosys-logo.jpg', 'Infosys'));
+}
+
+// ---------- header photos: Sustainable Swaps, DEIJ, Gaming Club, Her Campus, SEO Content Marketing ----------
+[
+  { id: 'swapsHeaderThumb', img: 'assets/sustainable-swaps-header.jpg', caption: 'Sustainable Swaps' },
+  { id: 'deijHeaderThumb', img: 'assets/deij-header.jpg', caption: 'DEIJ Work — Business Connections Learning Community' },
+  { id: 'gamingHeaderThumb', img: 'assets/gaming-club-header.jpg', caption: 'Gaming Club' },
+  { id: 'hcHeaderThumb', img: 'assets/hercampus-header.jpg', caption: 'Her Campus' },
+  { id: 'prreHeaderThumb', img: 'assets/prre-header.jpg', caption: 'Patricia Rattray Real Estate' },
+  { id: 'uxuiHeaderThumb', img: 'assets/uxui-header.jpg', caption: 'UX/UI Work' }
+].forEach(h=>{
+  const el = document.getElementById(h.id);
+  if(el) el.addEventListener('click', ()=> openPhotoModal(h.img, h.caption));
+});
+
+// ---------- About Me main polaroid photo ----------
+const aboutBigPhoto = document.getElementById('aboutBigPhoto');
+if(aboutBigPhoto){
+  aboutBigPhoto.addEventListener('click', ()=> openPhotoModal('assets/about-big.jpg', 'Lian Dunn'));
+}
+
+function renderArticles(gridId, articles, linkLabel){
+  const grid = document.getElementById(gridId);
+  if(!grid) return;
+  articles.forEach(a=>{
+    const card = document.createElement('div');
+    card.className = 'article-card';
+    card.innerHTML =
+      '<img class="ac-img" src="'+a.img+'" alt="'+a.title+'">'+
+      '<div class="ac-body">'+
+        '<div class="ac-eyebrow">'+a.section+'</div>'+
+        '<h5>'+a.title+'</h5>'+
+        '<p>'+a.desc+'</p>'+
+        '<a class="ac-link" href="'+a.link+'" target="_blank" rel="noopener">'+linkLabel+' ↗</a>'+
+      '</div>';
+    const img = card.querySelector('.ac-img');
+    img.style.cursor = 'pointer';
+    img.addEventListener('click', ()=> openPhotoModal(a.img, a.title));
+    grid.appendChild(card);
+  });
+}
+
+// ---------- Her Campus article gallery ----------
+const hcArticles = [
+  {
+    title: "The Art Of Being \"Too Much\"",
+    desc: "Do not be afraid to be more even when the world wants you to be less. To be \"too much\" is to live life to the fullest!",
+    section: "Life",
+    img: "https://cdn.hercampus.com/SH6M70M3/as/vv973k5pjb79x9mx4whc5jv/women_laughing_in_field_of_flowers_by_Priscilla_Du_Preez?width=600&height=450&fit=crop&auto=webp",
+    link: "https://www.hercampus.com/school/u-conn/the-art-of-being-too-much/"
+  },
+  {
+    title: "Elevate Your Accessory Game With These 4 Connecticut Small Businesses",
+    desc: "Five small businesses in Connecticut that sell super cute items to elevate your wardrobe.",
+    section: "Style / Fashion",
+    img: "https://cdn.hercampus.com/SH6M70M3/as/q4s6il-gd0h4-a08yml/Carmen_Lopez_Oefneuxjya4_Unsplash?width=600&height=450&fit=crop&auto=webp",
+    link: "https://www.hercampus.com/school/u-conn/elevate-your-accessory-game-with-these-4-connecticut-small-businesses/"
+  },
+  {
+    title: "Shaping My Tomorrow: Lessons That Are Guiding My Future",
+    desc: "Some of the best lessons I've learned in college thus far.",
+    section: "Life",
+    img: "https://cdn.hercampus.com/SH6M70M3/as/q5ehpj-b90848-6tlf1h/letters1390463_1280jpg_by_Pezibear_on_Pixabay?width=600&height=450&fit=crop&auto=webp",
+    link: "https://www.hercampus.com/school/u-conn/shaping-my-tomorrow-lessons-that-are-guiding-my-future/"
+  },
+  {
+    title: "My Top 5 Places For Thrifting In Connecticut",
+    desc: "Looking for places to thrift in CT? Here are my top 5 thrift shops to get you all the good deals and unique pieces.",
+    section: "Style / Fashion",
+    img: "https://cdn.hercampus.com/SH6M70M3/as/xtf8kqrcqvn4t36mfb5k/thriftjpg_by_Artificial_Photography?width=600&height=450&fit=crop&auto=webp",
+    link: "https://www.hercampus.com/school/u-conn/thrifting-in-connecticut-my-top-five-places/"
+  }
+];
+renderArticles('hcArticleGrid', hcArticles, 'Read on Her Campus');
+
+// ---------- Patricia Rattray Real Estate published articles ----------
+const prreArticles = [
+  {
+    title: "Leasing Office Space for Service Businesses: Everything You Need to Know",
+    desc: "Finding the right office space is an exciting milestone and an important step in growing your service business. What to consider before signing a commercial lease.",
+    section: "CT Real Estate by Patricia Rattray",
+    img: "https://patriciarattrayrealestate.com/wp-content/uploads/2026/07/DC-Interiors_FEB2021_Zoomoffice_pix-2-1080x675-1-1024x640.jpg",
+    link: "https://patriciarattrayrealestate.com/where-your-business-grows-a-guide-to-choosing-the-right-office-space/"
+  },
+  {
+    title: "Moving From New York City to Stamford, CT: What is the Commute Really Like?",
+    desc: "Everything you need to know about the Metro-North commute from Stamford, CT to NYC — timing, costs, and what to expect.",
+    section: "CT Real Estate by Patricia Rattray",
+    img: "https://patriciarattrayrealestate.com/wp-content/uploads/2026/05/istock-stamford.jpg",
+    link: "https://patriciarattrayrealestate.com/moving-from-new-york-city-to-stamford-ct-what-is-the-commute-really-like/"
+  }
+];
+renderArticles('prreArticleGrid', prreArticles, 'Read article');
+
+// ---------- Thrift Den press coverage ----------
+const thriftPress = [
+  {
+    title: "UConn Thrift Den Continues Sustainable Thrifting at Storrs",
+    desc: "The University of Connecticut Thrift Den launched this semester, providing Storrs students with an on-campus store for free and sustainable thrifting.",
+    section: "The Daily Campus",
+    img: "https://i0.wp.com/dailycampus.com/wp-content/uploads/2025/02/IMG_0793.jpg?fit=1200%2C900&ssl=1",
+    link: "https://dailycampus.com/2025/02/20/uconn-thrift-den-brings-sustainable-thrifting-to-storrs/"
+  },
+  {
+    title: "Accessibility Is Key: UConn's Thrift Den Helping Students",
+    desc: "STORRS — The University of Connecticut is entering its second semester with the Thrift Den, an initiative to connect students with sustainable and affordable clothing options.",
+    section: "The Chronicle",
+    img: "https://bloximages.chicago2.vip.townnews.com/thechronicle.com/content/tncms/assets/v3/editorial/9/3e/93e665ec-78b3-4a54-8e86-f3fe39af8b85/69138cbb29e7c.image.jpg?crop=1247%2C655%2C0%2C503&resize=1200%2C630&order=crop%2Cresize",
+    link: "https://www.thechronicle.com/news/accessibility-is-key-uconn-s-thrift-den-helping-students/article_f0080ae1-1134-4d0f-8024-884058706015.html"
+  },
+  {
+    title: "Sorting Through UConn's Thrift Den",
+    desc: "A haven on campus for the crossover between fashion and sustainability, the UConn Thrift Den in Storrs serves as a completely free thrift store open for all students.",
+    section: "The Daily Campus",
+    img: "https://i0.wp.com/dailycampus.com/wp-content/uploads/2025/10/THRIFT-DEN1.png?fit=820%2C954&ssl=1",
+    link: "https://dailycampus.com/2025/10/31/sorting-through-uconns-thrift-den/"
+  },
+  {
+    title: "Where Style Meets Sustainability: Thrift Den At UConn",
+    desc: "All about UConn's Thrift Den, a student-run thrift store, completely free-of-charge to students.",
+    section: "Her Campus",
+    img: "https://cdn.hercampus.com/SH6M70M3/as/p6kjs4mbkvptrwtrpbk3wr3/img_2367jpegjpg_by_Abby_Baier?width=600&height=450&fit=crop&auto=webp",
+    link: "https://www.hercampus.com/school/u-conn/where-style-meets-sustainability-thrift-den-uconn/"
+  }
+];
+renderArticles('thriftPressGrid', thriftPress, 'Read article');
+
+// ---------- Skills & Certifications: logos ----------
+// Logos load from the Simple Icons CDN (https://cdn.simpleicons.org/<slug>).
+// If a tool has no public brand icon (or the slug is wrong), it automatically
+// falls back to a small monogram badge — no broken images either way.
+function renderSkills(listId, items){
+  const ul = document.getElementById(listId);
+  if(!ul) return;
+  items.forEach(it=>{
+    const li = document.createElement('li');
+    let iconHtml;
+    if(it.flag){
+      iconHtml = '<span class="skill-icon skill-flag">'+it.flag+'</span>';
+    } else if(it.img){
+      iconHtml =
+        '<span class="skill-icon">'+
+          '<img src="'+it.img+'" alt="" loading="lazy" '+
+          'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';">'+
+          '<span class="skill-icon-fallback">'+it.fallback+'</span>'+
+        '</span>';
+    } else if(it.slug){
+      iconHtml =
+        '<span class="skill-icon">'+
+          '<img src="https://cdn.simpleicons.org/'+it.slug+'" alt="" loading="lazy" '+
+          'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';">'+
+          '<span class="skill-icon-fallback">'+it.fallback+'</span>'+
+        '</span>';
+    } else {
+      iconHtml = '<span class="skill-icon"><span class="skill-icon-fallback" style="display:flex;">'+it.fallback+'</span></span>';
+    }
+    li.innerHTML = iconHtml + '<span>'+it.name+'</span>';
+    ul.appendChild(li);
+  });
+}
+
+renderSkills('skillsDesign', [
+  { name: "Figma", slug: "figma", fallback: "Fi" },
+  { name: "Canva", img: "assets/skills/canva.png", fallback: "Cv" },
+  { name: "CapCut", img: "assets/skills/capcut.png", fallback: "CC" },
+  { name: "WordPress", slug: "wordpress", fallback: "Wp" }
+]);
+renderSkills('skillsData', [
+  { name: "SPSS", img: "assets/skills/spss.png", fallback: "SPSS" },
+  { name: "SQL", img: "assets/skills/sql.png", fallback: "SQL" },
+  { name: "Excel", img: "assets/skills/excel.png", fallback: "Xl" },
+  { name: "NRC", slug: "", fallback: "NRC" },
+  { name: "Qualtrics", slug: "qualtrics", fallback: "Ql" },
+  { name: "Minitab", img: "assets/skills/minitab.png", fallback: "Mt" }
+]);
+renderSkills('skillsDev', [
+  { name: "C#", img: "assets/skills/csharp.png", fallback: "C#" },
+  { name: "VS Code", img: "assets/skills/vscode.png", fallback: "VS" },
+  { name: "React Native", slug: "react", fallback: "RN" },
+  { name: "GitHub", slug: "github", fallback: "Gh" },
+  { name: "Vercel", slug: "vercel", fallback: "Vc" }
+]);
+renderSkills('skillsBiz', [
+  { name: "Microsoft Office", img: "assets/skills/msoffice.png", fallback: "MO" },
+  { name: "PowerPoint", img: "assets/skills/powerpoint.png", fallback: "PP" },
+  { name: "Google Suite", img: "assets/skills/googlesuite.png", fallback: "Gs" },
+  { name: "SmartMLS", img: "assets/skills/smartmls.png", fallback: "MLS" },
+  { name: "Sotheby's International Realty Marketing Suite", img: "assets/skills/sothebys.png", fallback: "SIR" },
+  { name: "Slack", img: "assets/skills/slack.png", fallback: "Sl" }
+]);
+renderSkills('skillsLang', [
+  { name: "English (Native)", flag: "🇺🇸" },
+  { name: "Chinese (Elementary Proficiency)", flag: "🇨🇳" },
+  { name: "Spanish (Intermediate)", flag: "🇪🇸" }
+]);
+
+// ---------- Figma live embeds ----------
+// title is pulled from each file's own name in the URL; add/remove entries as needed.
+const figmaWorks = [
+  { title: "Prototype — Final OPIM (Tester)", url: "https://www.figma.com/proto/nxm3MT9skCmkDbJX46E3Bt/prototype-final-opim--tester-?node-id=112-3391&t=P0LKsXxGpjTDfyfe-1" },
+  { title: "Prototype — Final OPIM (Tester), start frame", url: "https://www.figma.com/proto/nxm3MT9skCmkDbJX46E3Bt/prototype-final-opim--tester-?node-id=1-2129&starting-point-node-id=1%3A2129&t=AIerbMY9SOA2NIs5-1" },
+  { title: "Mini Project — OPIM UX/UI Design", url: "https://www.figma.com/design/Ijho9vRoya1odn105RjF0N/Mini-Project---OPIM--UX-UI-Design?node-id=74-204&t=hfj4SE1cL1rs4Lww-1" },
+  { title: "Prototypes for Buttons Co. (OPIM)", url: "https://www.figma.com/proto/O9uegzwjaUxO3VERGSVz6v/Prototypes-for-Buttons---Co.--OPIM-?node-id=292-1637&starting-point-node-id=292%3A1665&t=QVyJZzmJKTmg9JeE-1" },
+  { title: "Wireframe for Buttons Co.", url: "https://www.figma.com/design/VR6OPIJ8GmZCgt4NdpUIpR/Wireframe-For-Buttons---Co.?node-id=0-1&t=tlce3qT3MtH8oshd-1" },
+  { title: "Architecture of Cherie Lou", url: "https://www.figma.com/design/lplkIMtrEr24CU5E6gjqeE/Architecture-of-Cherie-Lou?t=tlce3qT3MtH8oshd-1" }
+];
+const figmaGrid = document.getElementById('figmaEmbedGrid');
+if(figmaGrid){
+  figmaWorks.forEach(work=>{
+    const item = document.createElement('div');
+    item.className = 'figma-embed-item';
+    const embedSrc = 'https://www.figma.com/embed?embed_host=share&url=' + encodeURIComponent(work.url);
+    item.innerHTML =
+      '<iframe src="'+embedSrc+'" allowfullscreen loading="lazy"></iframe>'+
+      '<div class="fe-foot">'+
+        '<span class="fe-title">'+work.title+'</span>'+
+        '<a class="fe-open" href="'+work.url+'" target="_blank" rel="noopener">Open in Figma ↗</a>'+
+      '</div>';
+    figmaGrid.appendChild(item);
+  });
+}
+
+
+// To add a real project: on the .work-card element, set
+//   data-link="https://your-project-url"       (required to activate the card)
+//   data-img="path-or-url-to-screenshot.jpg"    (optional static preview image)
+//   data-embed="true"                           (optional — shows a live iframe instead of the image;
+//                                                 only works if the target site allows being embedded)
+//
+// For social media work, add data-social="true" plus any of:
+//   data-social-user="lian.dunn"     (defaults to lian.dunn)
+//   data-caption="what the post is about"
+//   data-likes="25"                  (defaults to 25)
+//   data-time="1 day ago"            (defaults to "1 day ago")
+// data-img is used as the post photo; if left blank a placeholder square shows instead.
+// data-link becomes both the "View live work" button and doubles as "watch the full post".
+document.querySelectorAll('.work-card').forEach(card=>{
+  const link = (card.getAttribute('data-link') || '').trim();
+  const img = (card.getAttribute('data-img') || '').trim();
+  const useEmbed = card.getAttribute('data-embed') === 'true';
+  const useSocial = card.getAttribute('data-social') === 'true';
+  const thumb = card.querySelector('.work-thumb');
+  const slot = card.querySelector('.view-link-slot');
+  const note = card.querySelector('.wnote');
+  const projectName = card.querySelector('h3') ? card.querySelector('h3').textContent : 'project preview';
+
+  if(useSocial){
+    thumb.classList.add('social-mode');
+    const socialUser = (card.getAttribute('data-social-user') || 'lian.dunn').trim();
+    const caption = (card.getAttribute('data-caption') || 'Add a caption describing this post once it\'s ready.').trim();
+    const likes = (card.getAttribute('data-likes') || '25').trim();
+    const time = (card.getAttribute('data-time') || '1 day ago').trim();
+    const imageHtml = img
+      ? '<img src="'+img+'" alt="'+projectName+'">'
+      : '<span class="sp-placeholder-txt">Add image here</span>';
+    thumb.innerHTML =
+      '<div class="social-post">'+
+        '<div class="sp-head"><span class="sp-avatar"></span><span class="sp-user">'+socialUser+' <span class="badge-check">✓</span></span><span class="sp-dots">···</span></div>'+
+        '<div class="sp-image">'+imageHtml+'</div>'+
+        '<div class="sp-actions"><span class="sp-heart">♥</span><span>💬</span><span>➤</span><span class="sp-save">🔖</span></div>'+
+        '<div class="sp-likes">'+likes+' likes</div>'+
+        '<div class="sp-caption"><b>'+socialUser+'</b>'+caption+'</div>'+
+        '<div class="sp-time">'+time+'</div>'+
+      '</div>';
+  }
+
+  if(link){
+    // real project link provided — build a working "view work" button
+    const a = document.createElement('a');
+    a.className = 'view-link';
+    a.href = link;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = useSocial ? 'Watch the full post ↗' : 'Visit ↗';
+    if(slot) slot.appendChild(a);
+    if(note) note.classList.add('filled');
+
+    if(useSocial){
+      // social preview already rendered above; link just powers the button
+    } else if(useEmbed){
+      thumb.classList.add('has-embed');
+      thumb.innerHTML = '<span class="embed-tag">Live preview</span><iframe class="work-embed" src="'+link+'" loading="lazy"></iframe>';
+    } else if(img){
+      thumb.classList.add('has-embed');
+      thumb.innerHTML = '<img class="thumb-img" src="'+img+'" alt="'+projectName+'"><div class="goverlay thumb-overlay">View full size ↗</div>';
+      thumb.style.cursor = 'pointer';
+      thumb.addEventListener('click', ()=> openPhotoModal(img, projectName));
+    }
+  }
+});
+
+// ---------- certificate proof modal ----------
+const certModal = document.getElementById('certModal');
+const certModalImg = document.getElementById('certModalImg');
+const certModalCap = document.getElementById('certModalCap');
+
+document.querySelectorAll('.cert-stub[data-cert-img]').forEach(stub=>{
+  stub.addEventListener('click', ()=>{
+    certModalImg.src = stub.getAttribute('data-cert-img');
+    certModalCap.textContent = stub.getAttribute('data-cert-name') || stub.querySelector('.cname').textContent;
+    certModal.classList.add('open');
+  });
+});
+document.getElementById('certModalClose').addEventListener('click', ()=> certModal.classList.remove('open'));
+certModal.addEventListener('click', (e)=>{ if(e.target === certModal) certModal.classList.remove('open'); });
+document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ certModal.classList.remove('open'); photoModal.classList.remove('open'); } });
+
+// ---------- photo lightbox (campaign galleries) ----------
+const photoModal = document.getElementById('photoModal');
+const photoModalImg = document.getElementById('photoModalImg');
+const photoModalCap = document.getElementById('photoModalCap');
+function openPhotoModal(src, caption){
+  photoModalImg.src = src;
+  photoModalCap.textContent = caption || '';
+  photoModal.classList.add('open');
+}
+document.getElementById('photoModalClose').addEventListener('click', ()=> photoModal.classList.remove('open'));
+photoModal.addEventListener('click', (e)=>{ if(e.target === photoModal) photoModal.classList.remove('open'); });
+
+/* ---------- easter eggs ---------- */
+(function(){
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // shared helper: burst a few little pixel stars out from a container
+  function spawnStarBurst(container){
+    if(reduceMotion) return; // skip motion for reduced-motion users; message still shows
+    const count = 6;
+    for(let i=0;i<count;i++){
+      const s = document.createElement('span');
+      s.className = 'pixel-star';
+      const angle = (Math.PI*2/count)*i + (Math.random()*0.5);
+      const dist = 26 + Math.random()*18;
+      const x = Math.cos(angle)*dist;
+      const y = Math.sin(angle)*dist;
+      s.style.setProperty('--burst-end', 'translate('+x+'px,'+y+'px)');
+      s.style.top = '50%';
+      s.style.left = '50%';
+      s.style.background = (i % 2 === 0) ? 'var(--powder)' : 'var(--cream-2)';
+      s.style.animation = 'starBurst .7s ease-out forwards';
+      container.appendChild(s);
+      setTimeout(()=> s.remove(), 750);
+    }
+  }
+
+  // shared helper: briefly show a handwritten message, then fade it out
+  function showTempMessage(el, duration){
+    if(!el) return;
+    el.classList.add('show');
+    clearTimeout(el._eggTimeout);
+    el._eggTimeout = setTimeout(()=> el.classList.remove('show'), duration || 1800);
+  }
+
+  // ---------- smiski click easter egg ----------
+  const smiskiTarget = document.getElementById('smiskiClickTarget');
+  const smiskiHang = document.getElementById('smiskiHang');
+  const smiskiMsg = document.getElementById('smiskiMsg');
+  if(smiskiTarget && smiskiHang && smiskiMsg){
+    smiskiTarget.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      if(!reduceMotion){
+        smiskiHang.classList.remove('poked');
+        void smiskiHang.offsetWidth; // restart animation
+        smiskiHang.classList.add('poked');
+      }
+      spawnStarBurst(smiskiHang);
+      showTempMessage(smiskiMsg, 1700);
+    });
+  }
+
+  // ---------- hidden easter egg: click the ID badge 5 times ----------
+  const idBadge = document.getElementById('idBadge');
+  const badgeMsg = document.getElementById('badgeMsg');
+  if(idBadge && badgeMsg){
+    let clickCount = 0;
+    let resetTimer = null;
+    idBadge.addEventListener('click', ()=>{
+      clickCount++;
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(()=>{ clickCount = 0; }, 1500);
+      if(clickCount >= 5){
+        clickCount = 0;
+        spawnStarBurst(idBadge);
+        showTempMessage(badgeMsg, 2200);
+      }
+    });
+  }
+})();
+
+/* ---------- tiny reusable process-step icons ---------- */
+const PROCESS_ICONS = {
+  strategize: '<circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/>',
+  research: '<circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  create: '<path d="M4 20l1-4.2L15.5 5.3a1.5 1.5 0 0 1 2.1 0l1.1 1.1a1.5 1.5 0 0 1 0 2.1L8.2 19 4 20z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/>',
+  capture: '<rect x="3" y="7" width="14" height="11" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M17 10.5l4-2.3v7.6l-4-2.3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/>',
+  edit: '<path d="M6 4v16M18 4v6M18 16v4M6 4l6 4-6 4M18 10l-6 4 6 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  design: '<circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="9" cy="10" r="1.3" fill="currentColor"/><circle cx="14" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="14" r="1.3" fill="currentColor"/>',
+  wireframe: '<rect x="4" y="4" width="16" height="16" rx="1" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M4 9h16M9 9v11" stroke="currentColor" stroke-width="1.3"/>',
+  prototype: '<path d="M6 3l12 7-5 2-2 5-5-14z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/>',
+  test: '<path d="M5 13l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  refine: '<path d="M12 5v3M12 16v3M5 12h3M16 12h3M7.5 7.5l2 2M14.5 14.5l2 2M16.5 7.5l-2 2M9.5 14.5l-2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  plan: '<rect x="4" y="5" width="16" height="15" rx="1" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M4 9.5h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  publish: '<path d="M12 3v12M7 8l5-5 5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+  coordinate: '<circle cx="8" cy="9" r="2.6" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="16" cy="9" r="2.6" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M3 19c.5-3 2.3-4.5 5-4.5s4.5 1.5 5 4.5M11 19c.5-3 2.3-4.5 5-4.5s4.5 1.5 5 4.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
+  promote: '<path d="M3 10v4l3 .5V9.5L3 10z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/><path d="M6 9.3l10-4v13.4l-10-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/><path d="M16 8.5a4 4 0 0 1 0 7" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
+  engage: '<path d="M12 19s-6.5-4-8.5-8C2 8 3.5 5 6.5 5c1.7 0 3 1 5.5 3.3C14.5 6 15.8 5 17.5 5 20.5 5 22 8 20.5 11 18.5 15 12 19 12 19z" fill="currentColor"/>',
+  analyze: '<path d="M4 20V11M11 20V4M18 20v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  write: '<path d="M4 20l1-4.2L15.5 5.3a1.5 1.5 0 0 1 2.1 0l1.1 1.1a1.5 1.5 0 0 1 0 2.1L8.2 19 4 20z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/>',
+  template: '<rect x="4" y="4" width="7" height="7" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="13" y="4" width="7" height="7" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="4" y="13" width="7" height="7" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="13" y="13" width="7" height="7" stroke="currentColor" stroke-width="1.5" fill="none"/>'
+};
+
+/* ---------- per-project details ---------- */
+const experienceData = {
+  w1: {
+    file: 'INFOSYS_001', type: 'Corporate Marketing',
+    role: 'Marketing &amp; Analytics Intern', timeline: 'Summer 2026 – Nov 2026 (extended)',
+    focus: ['Marketing Strategy','Brand Strategy','Marketing Analytics','Digital Marketing'],
+    process: [['strategize','Strategize'],['create','Create'],['capture','Produce'],['publish','Distribute']],
+    results: null
+  },
+  w2: {
+    file: 'THRIFTDEN_002', type: 'Brand Development',
+    role: 'Co-Founder &amp; Marketing Lead', timeline: 'Dec 2024 – Present', tools: ['Instagram'],
+    focus: ['Creative Strategy','Social Media','Video Content','Content Design'],
+    process: [['plan','Plan'],['create','Create'],['publish','Publish'],['analyze','Monitor']],
+    results: [ ['~1,900','Instagram followers'], ['4','Press features'] ]
+  },
+  w3: {
+    file: 'PETALS_003', type: 'Entrepreneurship',
+    role: 'Founder &amp; Creative Director', timeline: 'Mar 2025 – Present', tools: ['Instagram','Pinterest','Canva','CapCut'],
+    focus: ['Brand Development','Digital Marketing','Product Marketing','Content Creation'],
+    process: [['plan','Plan Campaign'],['capture','Shoot'],['create','Create'],['publish','Publish'],['engage','Engage']],
+    results: [ ['110K+','Pinterest impressions'], ['100+','Instagram followers'] ]
+  },
+  w4: {
+    file: 'SWAPS_004', type: 'Social Media',
+    role: 'Social Media Video Editor Intern', timeline: 'Jun – Sep 2025',
+    focus: ['Campaign strategy','Sustainability','Content series'],
+    process: [['research','Research'],['capture','Capture'],['edit','Edit'],['publish','Publish'],['analyze','Analyze']],
+    results: null
+  },
+  w5: {
+    file: 'UXUI_005', type: 'UX / UI',
+    role: 'UX/UI Design Coursework', timeline: null, tools: ['Figma'],
+    focus: ['UX Research','UI Design','User Flows','Interactive Prototyping'],
+    process: [['research','Research'],['wireframe','Wireframe'],['prototype','Prototype'],['test','Test'],['refine','Refine']],
+    results: null
+  },
+  w6: {
+    file: 'DEIJ_006', type: 'Leadership',
+    role: 'DEIJ Co-Chair', timeline: 'Sep 2024 – May 2025',
+    focus: ['Event Marketing','Community Engagement','Leadership','Social Media Marketing'],
+    process: [['plan','Plan'],['coordinate','Coordinate'],['promote','Promote'],['engage','Engage']],
+    results: null
+  },
+  w7: {
+    file: 'GAMING_007', type: 'Brand Development',
+    role: 'Graphic Designer &amp; Marketing Chair', timeline: null,
+    focus: ['Visual Identity Design','Brand Consistency','Creative Asset Design','Visual Communications'],
+    process: [['strategize','Concept'],['design','Design'],['publish','Apply Across Channels']],
+    results: null
+  },
+  w8: {
+    file: 'HERCAMPUS_008', type: 'Content Marketing',
+    role: 'Chapter Writer', timeline: null,
+    focus: ['Content Writing','Copywriting','Editorial Writing','Content Marketing'],
+    process: [['research','Research'],['write','Write'],['edit','Edit'],['publish','Publish']],
+    results: null
+  },
+  w9: {
+    file: 'SEO_009', type: 'SEO',
+    role: 'Marketing &amp; Administrative Intern', timeline: 'May 2026 – Present',
+    tools: ["SmartMLS","Sotheby's International Realty Marketing Suite","NRC Platform","Microsoft Excel","Microsoft Office Suite","Google Workspace","Canva"],
+    focus: ['Marketing Strategy','Content Strategy','Brand Messaging','SEO'],
+    process: [['research','Research'],['write','Write'],['template','Template'],['analyze','Analyze']],
+    results: null
+  }
+};
+
+Object.keys(experienceData).forEach(id=>{
+  const card = document.getElementById(id);
+  const info = experienceData[id];
+  if(!card || !info) return;
+  const body = card.querySelector('.work-body');
+  const wnum = body ? body.querySelector('.wnum') : null;
+  const gallery = card.querySelector('.work-gallery');
+  if(!body || !wnum) return;
+
+  body.id = id + '-overview';
+
+  /* ---------- project at a glance ---------- */
+  const glanceHead = document.createElement('div');
+  glanceHead.className = 'glance-head';
+  glanceHead.textContent = 'The Basics';
+  const glance = document.createElement('div');
+  glance.className = 'glance-strip';
+  let glanceHtml = '<div class="glance-item"><div class="gl-label">Role</div><div class="gl-value">'+info.role+'</div></div>';
+  if(info.timeline){
+    glanceHtml += '<div class="glance-item"><div class="gl-label">Timeline</div><div class="gl-value">'+info.timeline+'</div></div>';
+  }
+  if(info.tools && info.tools.length){
+    glanceHtml += '<div class="glance-item"><div class="gl-label">Tools</div><div class="gl-value">'+info.tools.join(', ')+'</div></div>';
+  }
+  glance.innerHTML = glanceHtml;
+
+  /* insert glance-head + glance-strip as full-width siblings right after the thumb+body row */
+  body.insertAdjacentElement('afterend', glance);
+  card.insertBefore(glanceHead, glance);
+
+  /* ---------- the process ---------- */
+  if(false){ // generic process strips removed
+    const procHead = document.createElement('div');
+    procHead.className = 'process-head';
+    procHead.id = id + '-process';
+    procHead.textContent = 'The Process';
+    const proc = document.createElement('div');
+    proc.className = 'process-strip';
+    proc.innerHTML = info.process.map((step, i)=>{
+      const [iconKey, label] = step;
+      const icon = PROCESS_ICONS[iconKey] || PROCESS_ICONS.create;
+      const arrow = i < info.process.length - 1 ? '<span class="process-arrow" aria-hidden="true">→</span>' : '';
+      return '<div class="process-step"><span class="ps-icon"><svg viewBox="0 0 24 24" fill="none">'+icon+'</svg></span><span class="ps-label">'+label+'</span></div>'+arrow;
+    }).join('');
+    glance.insertAdjacentElement('afterend', proc);
+    glance.insertAdjacentElement('afterend', procHead);
+  }
+
+  /* ---------- "selected work" heading placed right before the existing gallery ---------- */
+  if(gallery){
+    const swHead = document.createElement('div');
+    swHead.className = 'selected-work-head';
+    swHead.id = id + '-work';
+    swHead.textContent = 'The Work';
+    gallery.parentNode.insertBefore(swHead, gallery);
+  }
+
+  /* ---------- verified results only ---------- */
+  if(info.results && info.results.length){
+    const results = document.createElement('div');
+    results.className = 'results-strip';
+    results.id = id + '-impact';
+    results.innerHTML =
+      info.results.map(r=>'<div class="result-stat"><div class="rs-num">'+r[0]+'</div><div class="rs-label">'+r[1]+'</div></div>').join('');
+    const resHead = document.createElement('div');
+    resHead.className = 'glance-head';
+    resHead.textContent = 'Results';
+    const insertAfter = gallery || glance;
+    insertAfter.insertAdjacentElement('afterend', results);
+    results.insertAdjacentElement('beforebegin', resHead);
+    results.removeAttribute('id'); resHead.id = id + '-impact';
+  }
+
+  /* ---------- what I learned (add learned: '...' to a project above) ---------- */
+  if(info.learned){
+    const learned = document.createElement('div');
+    learned.className = 'learned-card';
+    learned.innerHTML = '<div class="lc-title">What I Learned</div><p>'+info.learned+'</p>';
+    card.appendChild(learned);
+  }
+});
+
+/* ---------- footer note ---------- */
+(function(){
+  document.querySelectorAll('footer').forEach((f)=>{
+    const note = document.createElement('div');
+    note.className = 'footer-note';
+    note.textContent = 'Designed + coded by me';
+    f.appendChild(note);
+  });
+})();
+</script>
+
+</body>
+</html>
